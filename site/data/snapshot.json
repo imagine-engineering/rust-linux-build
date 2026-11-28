@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-28T01:42:31Z",
+  "snapshotUpdatedAt": "2026-11-28T20:24:08Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3128,8 +3128,8 @@
       "id": "kernel-109",
       "workstream": "kernel",
       "title": "Runtime contracts · Implement observability",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
