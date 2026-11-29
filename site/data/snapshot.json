@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T13:56:24Z",
+  "snapshotUpdatedAt": "2026-11-29T14:11:13Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5458,8 +5458,8 @@
       "id": "kernel-380",
       "workstream": "kernel",
       "title": "Synchronization · Implement queue handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
