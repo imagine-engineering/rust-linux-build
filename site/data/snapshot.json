@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T17:07:55Z",
+  "snapshotUpdatedAt": "2026-11-29T17:19:50Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5088,8 +5088,8 @@
       "id": "kernel-338",
       "workstream": "kernel",
       "title": "Synchronization · Implement request handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
