@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T18:25:45Z",
+  "snapshotUpdatedAt": "2026-11-29T18:41:45Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5678,8 +5678,8 @@
       "id": "kernel-406",
       "workstream": "kernel",
       "title": "Synchronization · Implement ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
