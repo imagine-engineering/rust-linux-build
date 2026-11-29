@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T19:35:11Z",
+  "snapshotUpdatedAt": "2026-11-29T19:47:04Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5148,8 +5148,8 @@
       "id": "kernel-344",
       "workstream": "kernel",
       "title": "Synchronization · Implement wake and cancellation behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
