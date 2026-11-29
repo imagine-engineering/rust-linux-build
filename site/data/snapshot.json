@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T12:15:49Z",
+  "snapshotUpdatedAt": "2026-11-29T12:21:10Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -4618,8 +4618,8 @@
       "id": "kernel-286",
       "workstream": "kernel",
       "title": "Synchronization · Define verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
