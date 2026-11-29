@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-28T20:24:08Z",
+  "snapshotUpdatedAt": "2026-11-29T00:25:09Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3178,8 +3178,8 @@
       "id": "kernel-120",
       "workstream": "kernel",
       "title": "System calls · Implement exception handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
