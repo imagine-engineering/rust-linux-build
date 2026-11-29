@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T00:51:15Z",
+  "snapshotUpdatedAt": "2026-11-29T02:18:18Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3158,8 +3158,8 @@
       "id": "kernel-117",
       "workstream": "kernel",
       "title": "Numeric conversion · Implement state transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
