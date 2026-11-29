@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T16:21:55Z",
+  "snapshotUpdatedAt": "2026-11-29T16:29:17Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5468,8 +5468,8 @@
       "id": "kernel-381",
       "workstream": "kernel",
       "title": "Synchronization · Implement metadata",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
