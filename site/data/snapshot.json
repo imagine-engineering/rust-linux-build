@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T18:41:45Z",
+  "snapshotUpdatedAt": "2026-11-29T18:57:22Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5768,8 +5768,8 @@
       "id": "kernel-415",
       "workstream": "kernel",
       "title": "Synchronization · Implement resource lifetime",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
