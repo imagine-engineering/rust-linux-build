@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T20:05:04Z",
+  "snapshotUpdatedAt": "2026-11-29T20:16:53Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5348,8 +5348,8 @@
       "id": "kernel-367",
       "workstream": "kernel",
       "title": "Synchronization · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
