@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T17:53:03Z",
+  "snapshotUpdatedAt": "2026-11-29T18:08:38Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5398,8 +5398,8 @@
       "id": "kernel-372",
       "workstream": "kernel",
       "title": "Synchronization · Implement observability",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
