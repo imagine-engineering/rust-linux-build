@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T14:59:57Z",
+  "snapshotUpdatedAt": "2026-11-29T15:10:01Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -4538,8 +4538,8 @@
       "id": "kernel-278",
       "workstream": "kernel",
       "title": "Synchronization · Define lock ordering",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
