@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-29T15:10:01Z",
+  "snapshotUpdatedAt": "2026-11-29T15:27:27Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -7568,8 +7568,8 @@
       "id": "kernel-651",
       "workstream": "kernel",
       "title": "Executable memory · Prepare comparative checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
