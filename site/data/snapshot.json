@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T07:18:06Z",
+  "snapshotUpdatedAt": "2026-11-30T07:36:24Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -12218,8 +12218,8 @@
       "id": "kernel-1141",
       "workstream": "kernel",
       "title": "Module decompression · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
