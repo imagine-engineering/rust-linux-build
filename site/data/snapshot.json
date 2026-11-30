@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T23:06:31Z",
+  "snapshotUpdatedAt": "2026-11-30T23:12:53Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -25489,8 +25489,8 @@
       "id": "kernel-2549",
       "workstream": "kernel",
       "title": "Cloud compatibility · Review memory layout",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
