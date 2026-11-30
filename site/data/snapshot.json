@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T22:21:31Z",
+  "snapshotUpdatedAt": "2026-11-30T22:37:34Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -24959,8 +24959,8 @@
       "id": "kernel-2496",
       "workstream": "kernel",
       "title": "Arm virtualization · Review core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
