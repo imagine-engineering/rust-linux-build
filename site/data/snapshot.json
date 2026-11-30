@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T15:08:08Z",
+  "snapshotUpdatedAt": "2026-11-30T15:22:16Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -10328,8 +10328,8 @@
       "id": "kernel-946",
       "workstream": "kernel",
       "title": "Kernel security policy · Define core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
