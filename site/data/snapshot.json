@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T22:50:34Z",
+  "snapshotUpdatedAt": "2026-11-30T22:59:59Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -24589,8 +24589,8 @@
       "id": "kernel-2459",
       "workstream": "kernel",
       "title": "Kernel observability · Develop record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
