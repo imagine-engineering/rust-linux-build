@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T02:19:58Z",
+  "snapshotUpdatedAt": "2026-11-30T02:46:11Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -15738,8 +15738,8 @@
       "id": "kernel-1498",
       "workstream": "kernel",
       "title": "Numeric conversion · Prepare comparative checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
