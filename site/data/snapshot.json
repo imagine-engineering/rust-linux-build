@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T14:34:23Z",
+  "snapshotUpdatedAt": "2026-11-30T14:41:45Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -10148,8 +10148,8 @@
       "id": "kernel-927",
       "workstream": "kernel",
       "title": "Filesystem interfaces · Implement metadata",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
