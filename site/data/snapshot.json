@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T22:15:05Z",
+  "snapshotUpdatedAt": "2026-11-30T22:21:31Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -24369,8 +24369,8 @@
       "id": "kernel-2433",
       "workstream": "kernel",
       "title": "Kernel observability · Review memory layout",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
