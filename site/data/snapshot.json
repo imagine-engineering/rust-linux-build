@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T01:33:44Z",
+  "snapshotUpdatedAt": "2026-11-30T01:50:02Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -12248,8 +12248,8 @@
       "id": "kernel-1144",
       "workstream": "kernel",
       "title": "Module decompression · Implement userspace admission checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
