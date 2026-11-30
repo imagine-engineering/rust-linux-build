@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T20:03:14Z",
+  "snapshotUpdatedAt": "2026-11-30T20:09:16Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -20899,8 +20899,8 @@
       "id": "kernel-2085",
       "workstream": "kernel",
       "title": "Virtual device support · Review core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
