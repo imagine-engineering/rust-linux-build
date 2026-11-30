@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T02:46:11Z",
+  "snapshotUpdatedAt": "2026-11-30T03:02:03Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -15138,8 +15138,8 @@
       "id": "kernel-1436",
       "workstream": "kernel",
       "title": "x86 module loading · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
