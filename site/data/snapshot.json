@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T14:41:45Z",
+  "snapshotUpdatedAt": "2026-11-30T15:00:27Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -10308,8 +10308,8 @@
       "id": "kernel-944",
       "workstream": "kernel",
       "title": "Kernel security policy · Implement access control",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
