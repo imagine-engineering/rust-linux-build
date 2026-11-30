@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T18:44:56Z",
+  "snapshotUpdatedAt": "2026-11-30T19:10:28Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -13168,8 +13168,8 @@
       "id": "kernel-1237",
       "workstream": "kernel",
       "title": "Module memory · Verify verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
