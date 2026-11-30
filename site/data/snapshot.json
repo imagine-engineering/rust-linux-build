@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T19:19:36Z",
+  "snapshotUpdatedAt": "2026-11-30T19:37:27Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -20629,8 +20629,8 @@
       "id": "kernel-2058",
       "workstream": "kernel",
       "title": "Device memory · Review core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
