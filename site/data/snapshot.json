@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T03:32:45Z",
+  "snapshotUpdatedAt": "2026-11-30T04:35:48Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17568,8 +17568,8 @@
       "id": "kernel-1688",
       "workstream": "kernel",
       "title": "Filesystem interfaces · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
