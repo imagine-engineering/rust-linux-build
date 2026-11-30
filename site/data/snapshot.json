@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T09:48:35Z",
+  "snapshotUpdatedAt": "2026-11-30T10:05:10Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11788,8 +11788,8 @@
       "id": "kernel-1093",
       "workstream": "kernel",
       "title": "Automatic module loading · Implement ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
