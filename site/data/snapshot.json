@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T12:25:54Z",
+  "snapshotUpdatedAt": "2026-11-30T13:22:12Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18018,8 +18018,8 @@
       "id": "kernel-1740",
       "workstream": "kernel",
       "title": "Automatic module loading · Develop build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
