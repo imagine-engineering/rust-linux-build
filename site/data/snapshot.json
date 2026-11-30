@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T02:06:49Z",
+  "snapshotUpdatedAt": "2026-11-30T02:19:58Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -13148,8 +13148,8 @@
       "id": "kernel-1235",
       "workstream": "kernel",
       "title": "Module memory · Implement record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
