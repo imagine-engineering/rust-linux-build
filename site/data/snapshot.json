@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T07:54:50Z",
+  "snapshotUpdatedAt": "2026-11-30T08:35:28Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -13648,8 +13648,8 @@
       "id": "kernel-1287",
       "workstream": "kernel",
       "title": "Memory accounting · Define memory handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
