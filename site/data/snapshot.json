@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T23:12:53Z",
+  "snapshotUpdatedAt": "2026-11-30T23:18:46Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -25639,8 +25639,8 @@
       "id": "kernel-2564",
       "workstream": "kernel",
       "title": "System lifecycle · Review memory layout",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
