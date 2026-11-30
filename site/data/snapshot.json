@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T20:49:27Z",
+  "snapshotUpdatedAt": "2026-11-30T20:55:16Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -22949,8 +22949,8 @@
       "id": "kernel-2291",
       "workstream": "kernel",
       "title": "SELinux compatibility · Review core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
