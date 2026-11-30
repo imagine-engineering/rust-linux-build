@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T07:04:43Z",
+  "snapshotUpdatedAt": "2026-11-30T07:18:06Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -12208,8 +12208,8 @@
       "id": "kernel-1140",
       "workstream": "kernel",
       "title": "Module decompression · Implement memory layout",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
