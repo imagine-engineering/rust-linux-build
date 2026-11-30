@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T20:09:16Z",
+  "snapshotUpdatedAt": "2026-11-30T20:14:07Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -20149,8 +20149,8 @@
       "id": "kernel-2010",
       "workstream": "kernel",
       "title": "Storage I/O · Review memory layout",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
