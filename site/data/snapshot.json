@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-11-30T11:51:13Z",
+  "snapshotUpdatedAt": "2026-11-30T12:25:54Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11678,8 +11678,8 @@
       "id": "kernel-1082",
       "workstream": "kernel",
       "title": "Kernel modules · Implement error handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
