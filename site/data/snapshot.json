@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-01T18:33:51Z",
+  "snapshotUpdatedAt": "2026-12-01T18:47:45Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9878,8 +9878,8 @@
       "id": "kernel-898",
       "workstream": "kernel",
       "title": "Scheduling · Define runtime ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
