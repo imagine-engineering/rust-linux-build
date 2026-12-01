@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-01T20:59:36Z",
+  "snapshotUpdatedAt": "2026-12-01T21:12:18Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11808,8 +11808,8 @@
       "id": "kernel-1095",
       "workstream": "kernel",
       "title": "Automatic module loading · Implement record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
