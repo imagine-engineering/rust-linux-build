@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-01T17:59:56Z",
+  "snapshotUpdatedAt": "2026-12-01T18:08:00Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17898,8 +17898,8 @@
       "id": "kernel-1728",
       "workstream": "kernel",
       "title": "Automatic module loading · Prepare call flow",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
