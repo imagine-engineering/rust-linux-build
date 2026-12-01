@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-01T16:58:50Z",
+  "snapshotUpdatedAt": "2026-12-01T17:18:47Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9868,8 +9868,8 @@
       "id": "kernel-897",
       "workstream": "kernel",
       "title": "Scheduling · Define state transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
