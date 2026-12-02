@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T06:36:59Z",
+  "snapshotUpdatedAt": "2026-12-02T07:09:16Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -16708,8 +16708,8 @@
       "id": "kernel-1596",
       "workstream": "kernel",
       "title": "Background work · Implement memory handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
