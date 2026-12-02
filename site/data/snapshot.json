@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T03:38:38Z",
+  "snapshotUpdatedAt": "2026-12-02T03:56:47Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3448,8 +3448,8 @@
       "id": "kernel-154",
       "workstream": "kernel",
       "title": "Kernel security policy · Implement call flow",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
