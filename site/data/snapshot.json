@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T18:05:44Z",
+  "snapshotUpdatedAt": "2026-12-02T18:27:18Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -12788,8 +12788,8 @@
       "id": "kernel-1199",
       "workstream": "kernel",
       "title": "Module lifetimes · Implement admission checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
