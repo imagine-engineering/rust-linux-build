@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T00:43:33Z",
+  "snapshotUpdatedAt": "2026-12-02T00:51:55Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9898,8 +9898,8 @@
       "id": "kernel-900",
       "workstream": "kernel",
       "title": "Scheduling · Verify verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
