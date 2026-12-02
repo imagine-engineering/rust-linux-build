@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T15:03:46Z",
+  "snapshotUpdatedAt": "2026-12-02T16:51:48Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -12388,8 +12388,8 @@
       "id": "kernel-1158",
       "workstream": "kernel",
       "title": "Module decompression · Implement ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
