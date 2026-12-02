@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T04:45:58Z",
+  "snapshotUpdatedAt": "2026-12-02T04:49:38Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3428,8 +3428,8 @@
       "id": "kernel-151",
       "workstream": "kernel",
       "title": "Container isolation · Implement call flow",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
