@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T08:57:33Z",
+  "snapshotUpdatedAt": "2026-12-02T09:06:11Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -16828,8 +16828,8 @@
       "id": "kernel-1608",
       "workstream": "kernel",
       "title": "Background work · Implement queue handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
