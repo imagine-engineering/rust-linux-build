@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T00:23:44Z",
+  "snapshotUpdatedAt": "2026-12-02T00:43:33Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9888,8 +9888,8 @@
       "id": "kernel-899",
       "workstream": "kernel",
       "title": "Scheduling · Define core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
