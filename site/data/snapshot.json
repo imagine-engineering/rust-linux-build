@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T07:31:11Z",
+  "snapshotUpdatedAt": "2026-12-02T07:40:04Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -16728,8 +16728,8 @@
       "id": "kernel-1598",
       "workstream": "kernel",
       "title": "Background work · Implement timing behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
