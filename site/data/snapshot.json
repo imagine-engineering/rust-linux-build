@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T04:49:38Z",
+  "snapshotUpdatedAt": "2026-12-02T04:55:49Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3378,8 +3378,8 @@
       "id": "kernel-144",
       "workstream": "kernel",
       "title": "Scheduling · Implement lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
