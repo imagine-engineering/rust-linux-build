@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T21:24:58Z",
+  "snapshotUpdatedAt": "2026-12-02T21:46:42Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17608,8 +17608,8 @@
       "id": "kernel-1692",
       "workstream": "kernel",
       "title": "System calls · Implement Arm memory handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
