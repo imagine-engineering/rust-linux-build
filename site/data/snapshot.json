@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T01:18:55Z",
+  "snapshotUpdatedAt": "2026-12-02T01:20:59Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9938,8 +9938,8 @@
       "id": "kernel-904",
       "workstream": "kernel",
       "title": "Scheduling · Define rejection cases",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
