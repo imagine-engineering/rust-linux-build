@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T03:15:44Z",
+  "snapshotUpdatedAt": "2026-12-02T03:38:38Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3438,8 +3438,8 @@
       "id": "kernel-153",
       "workstream": "kernel",
       "title": "Kernel security policy · Implement lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
