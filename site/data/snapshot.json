@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T10:13:53Z",
+  "snapshotUpdatedAt": "2026-12-02T10:38:31Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -12288,8 +12288,8 @@
       "id": "kernel-1148",
       "workstream": "kernel",
       "title": "Module decompression · Implement result reporting",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
