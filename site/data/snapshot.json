@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T03:56:47Z",
+  "snapshotUpdatedAt": "2026-12-02T04:03:37Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3468,8 +3468,8 @@
       "id": "kernel-157",
       "workstream": "kernel",
       "title": "Asynchronous messaging · Implement call flow",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
