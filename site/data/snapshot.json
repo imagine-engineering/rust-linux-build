@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T01:13:23Z",
+  "snapshotUpdatedAt": "2026-12-02T01:16:14Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9918,8 +9918,8 @@
       "id": "kernel-902",
       "workstream": "kernel",
       "title": "Scheduling · Review admission checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
