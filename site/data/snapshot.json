@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T05:09:19Z",
+  "snapshotUpdatedAt": "2026-12-02T05:12:36Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3518,8 +3518,8 @@
       "id": "kernel-164",
       "workstream": "kernel",
       "title": "Process lifecycle · Implement call flow",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
