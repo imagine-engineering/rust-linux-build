@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T09:48:41Z",
+  "snapshotUpdatedAt": "2026-12-02T10:13:53Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17618,8 +17618,8 @@
       "id": "kernel-1693",
       "workstream": "kernel",
       "title": "System calls · Develop network flow",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
