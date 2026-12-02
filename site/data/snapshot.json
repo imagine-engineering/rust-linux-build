@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T17:49:02Z",
+  "snapshotUpdatedAt": "2026-12-02T17:56:28Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -12778,8 +12778,8 @@
       "id": "kernel-1198",
       "workstream": "kernel",
       "title": "Module lifetimes · Implement dependencies",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
