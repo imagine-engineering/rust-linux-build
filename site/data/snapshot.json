@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-02T11:45:48Z",
+  "snapshotUpdatedAt": "2026-12-02T11:58:11Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11888,8 +11888,8 @@
       "id": "kernel-1103",
       "workstream": "kernel",
       "title": "Automatic module loading · Implement test fixtures",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
