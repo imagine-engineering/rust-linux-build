@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T12:17:33Z",
+  "snapshotUpdatedAt": "2026-12-03T13:26:46Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9228,8 +9228,8 @@
       "id": "kernel-830",
       "workstream": "kernel",
       "title": "Memory pressure · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
