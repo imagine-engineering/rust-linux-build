@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T15:07:49Z",
+  "snapshotUpdatedAt": "2026-12-03T15:13:19Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9628,8 +9628,8 @@
       "id": "kernel-871",
       "workstream": "kernel",
       "title": "Boot and startup · Implement interface compatibility",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
