@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T13:47:52Z",
+  "snapshotUpdatedAt": "2026-12-03T13:52:54Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9598,8 +9598,8 @@
       "id": "kernel-868",
       "workstream": "kernel",
       "title": "Boot and startup · Implement x86 queue handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
