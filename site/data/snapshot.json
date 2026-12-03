@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T16:37:15Z",
+  "snapshotUpdatedAt": "2026-12-03T16:44:41Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9538,8 +9538,8 @@
       "id": "kernel-862",
       "workstream": "kernel",
       "title": "Concurrent data lifetimes · Verify verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
