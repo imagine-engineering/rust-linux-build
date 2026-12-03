@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T01:02:22Z",
+  "snapshotUpdatedAt": "2026-12-03T01:09:00Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17008,8 +17008,8 @@
       "id": "kernel-1626",
       "workstream": "kernel",
       "title": "Background work · Implement cleanup",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
