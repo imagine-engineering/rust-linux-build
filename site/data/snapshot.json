@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T10:30:52Z",
+  "snapshotUpdatedAt": "2026-12-03T10:39:41Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -7658,8 +7658,8 @@
       "id": "kernel-660",
       "workstream": "kernel",
       "title": "Executable memory · Implement resource release",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
