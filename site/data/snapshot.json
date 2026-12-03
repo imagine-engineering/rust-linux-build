@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T16:09:41Z",
+  "snapshotUpdatedAt": "2026-12-03T16:16:48Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9658,8 +9658,8 @@
       "id": "kernel-874",
       "workstream": "kernel",
       "title": "Boot and startup · Review x86 legacy code retirement",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
