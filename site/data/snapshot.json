@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T01:31:46Z",
+  "snapshotUpdatedAt": "2026-12-03T01:38:06Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17038,8 +17038,8 @@
       "id": "kernel-1629",
       "workstream": "kernel",
       "title": "Background work · Implement processor coordination",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
