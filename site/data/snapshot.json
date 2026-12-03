@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T09:44:28Z",
+  "snapshotUpdatedAt": "2026-12-03T10:02:27Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -7608,8 +7608,8 @@
       "id": "kernel-655",
       "workstream": "kernel",
       "title": "Executable memory · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
