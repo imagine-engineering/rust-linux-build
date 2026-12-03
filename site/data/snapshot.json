@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T16:16:48Z",
+  "snapshotUpdatedAt": "2026-12-03T16:23:00Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9508,8 +9508,8 @@
       "id": "kernel-859",
       "workstream": "kernel",
       "title": "Concurrent data lifetimes · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
