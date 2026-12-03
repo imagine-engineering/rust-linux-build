@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T14:58:01Z",
+  "snapshotUpdatedAt": "2026-12-03T15:02:32Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9588,8 +9588,8 @@
       "id": "kernel-867",
       "workstream": "kernel",
       "title": "Boot and startup · Implement userspace ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
