@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T00:36:34Z",
+  "snapshotUpdatedAt": "2026-12-03T00:48:12Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -16968,8 +16968,8 @@
       "id": "kernel-1622",
       "workstream": "kernel",
       "title": "Background work · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
