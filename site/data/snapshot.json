@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T14:25:13Z",
+  "snapshotUpdatedAt": "2026-12-03T14:29:59Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9458,8 +9458,8 @@
       "id": "kernel-854",
       "workstream": "kernel",
       "title": "Concurrent data lifetimes · Implement interface compatibility",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
