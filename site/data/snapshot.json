@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T10:08:51Z",
+  "snapshotUpdatedAt": "2026-12-03T10:13:46Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -7628,8 +7628,8 @@
       "id": "kernel-657",
       "workstream": "kernel",
       "title": "Executable memory · Implement memory handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
