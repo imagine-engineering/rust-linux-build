@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T03:02:21Z",
+  "snapshotUpdatedAt": "2026-12-03T03:08:11Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17148,8 +17148,8 @@
       "id": "kernel-1640",
       "workstream": "kernel",
       "title": "Background work · Implement test fixtures",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
