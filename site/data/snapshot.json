@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-03T22:41:07Z",
+  "snapshotUpdatedAt": "2026-12-04T00:05:20Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5568,8 +5568,8 @@
       "id": "kernel-392",
       "workstream": "kernel",
       "title": "Synchronization · Implement test fixtures",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
