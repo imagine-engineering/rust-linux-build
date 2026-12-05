@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T11:46:43Z",
+  "snapshotUpdatedAt": "2026-12-05T11:59:07Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -10658,8 +10658,8 @@
       "id": "kernel-980",
       "workstream": "kernel",
       "title": "Module image validation · Define observability",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
