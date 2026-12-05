@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T05:39:35Z",
+  "snapshotUpdatedAt": "2026-12-05T05:48:14Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -15788,8 +15788,8 @@
       "id": "kernel-1503",
       "workstream": "kernel",
       "title": "Numeric conversion · Implement interface compatibility",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
