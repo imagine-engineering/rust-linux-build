@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T15:22:59Z",
+  "snapshotUpdatedAt": "2026-12-05T15:37:54Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -10968,8 +10968,8 @@
       "id": "kernel-1011",
       "workstream": "kernel",
       "title": "Kernel modules · Implement interface compatibility",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
