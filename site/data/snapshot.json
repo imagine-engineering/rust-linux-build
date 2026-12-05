@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T04:31:44Z",
+  "snapshotUpdatedAt": "2026-12-05T05:29:10Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -15768,8 +15768,8 @@
       "id": "kernel-1501",
       "workstream": "kernel",
       "title": "Numeric conversion · Implement result reporting",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
