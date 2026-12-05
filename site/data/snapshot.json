@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T13:19:01Z",
+  "snapshotUpdatedAt": "2026-12-05T13:29:22Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -10688,8 +10688,8 @@
       "id": "kernel-983",
       "workstream": "kernel",
       "title": "Module image validation · Implement module admission checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
