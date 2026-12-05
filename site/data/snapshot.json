@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T17:53:06Z",
+  "snapshotUpdatedAt": "2026-12-05T18:09:32Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11068,8 +11068,8 @@
       "id": "kernel-1021",
       "workstream": "kernel",
       "title": "Kernel modules · Implement queue handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
