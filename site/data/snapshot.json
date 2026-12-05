@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T15:53:23Z",
+  "snapshotUpdatedAt": "2026-12-05T16:11:57Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -10988,8 +10988,8 @@
       "id": "kernel-1013",
       "workstream": "kernel",
       "title": "Kernel modules · Implement ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
