@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T13:35:17Z",
+  "snapshotUpdatedAt": "2026-12-05T13:55:30Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -10708,8 +10708,8 @@
       "id": "kernel-985",
       "workstream": "kernel",
       "title": "Module image validation · Implement result reporting",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
