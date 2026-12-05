@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T16:40:41Z",
+  "snapshotUpdatedAt": "2026-12-05T16:53:35Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11018,8 +11018,8 @@
       "id": "kernel-1016",
       "workstream": "kernel",
       "title": "Kernel modules · Implement executable loading",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
