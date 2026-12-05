@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T01:57:54Z",
+  "snapshotUpdatedAt": "2026-12-05T03:13:37Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -698,8 +698,8 @@
       "id": "kernel-722",
       "workstream": "kernel",
       "title": "Synchronization · Implement x86 core behavior",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -708,8 +708,8 @@
       "id": "kernel-723",
       "workstream": "kernel",
       "title": "Synchronization · Implement Arm core behavior",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2558,8 +2558,8 @@
       "id": "kernel-721",
       "workstream": "kernel",
       "title": "Synchronization · Implement core behavior",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
