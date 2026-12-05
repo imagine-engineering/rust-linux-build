@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T06:47:46Z",
+  "snapshotUpdatedAt": "2026-12-05T06:53:57Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -15888,8 +15888,8 @@
       "id": "kernel-1513",
       "workstream": "kernel",
       "title": "Numeric conversion · Implement input conversion",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
