@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T19:39:28Z",
+  "snapshotUpdatedAt": "2026-12-05T19:51:24Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11128,8 +11128,8 @@
       "id": "kernel-1027",
       "workstream": "kernel",
       "title": "Kernel modules · Implement comparative checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
