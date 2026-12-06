@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-06T01:29:41Z",
+  "snapshotUpdatedAt": "2026-12-06T02:26:24Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18468,8 +18468,8 @@
       "id": "kernel-1787",
       "workstream": "kernel",
       "title": "Compression · Develop lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
