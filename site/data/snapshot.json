@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-06T14:06:25Z",
+  "snapshotUpdatedAt": "2026-12-06T16:25:29Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18488,8 +18488,8 @@
       "id": "kernel-1789",
       "workstream": "kernel",
       "title": "Compression · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
