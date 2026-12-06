@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-05T23:49:29Z",
+  "snapshotUpdatedAt": "2026-12-06T00:09:02Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18438,8 +18438,8 @@
       "id": "kernel-1784",
       "workstream": "kernel",
       "title": "Compression · Develop startup",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
