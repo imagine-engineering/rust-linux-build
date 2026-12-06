@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-06T18:54:03Z",
+  "snapshotUpdatedAt": "2026-12-06T19:01:09Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18208,8 +18208,8 @@
       "id": "kernel-1759",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
