@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-07T02:21:30Z",
+  "snapshotUpdatedAt": "2026-12-07T14:50:49Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -19679,8 +19679,8 @@
       "id": "kernel-1963",
       "workstream": "kernel",
       "title": "Compression · Implement module core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
