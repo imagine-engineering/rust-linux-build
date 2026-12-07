@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-07T14:50:49Z",
+  "snapshotUpdatedAt": "2026-12-07T15:28:34Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -23769,8 +23769,8 @@
       "id": "kernel-2373",
       "workstream": "kernel",
       "title": "Kernel security policy · Prepare build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
