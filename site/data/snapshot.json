@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T16:06:20Z",
+  "snapshotUpdatedAt": "2026-12-08T16:09:58Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9368,8 +9368,8 @@
       "id": "kernel-845",
       "workstream": "kernel",
       "title": "Virtual memory · Develop resource lifetime",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
