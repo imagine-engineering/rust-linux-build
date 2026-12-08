@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T17:31:21Z",
+  "snapshotUpdatedAt": "2026-12-08T17:52:10Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9388,8 +9388,8 @@
       "id": "kernel-847",
       "workstream": "kernel",
       "title": "Virtual memory · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
