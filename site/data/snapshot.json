@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T13:02:33Z",
+  "snapshotUpdatedAt": "2026-12-08T13:07:00Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18388,8 +18388,8 @@
       "id": "kernel-1778",
       "workstream": "kernel",
       "title": "Overlay filesystem · Develop lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
