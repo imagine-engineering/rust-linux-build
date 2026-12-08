@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T23:30:10Z",
+  "snapshotUpdatedAt": "2026-12-08T23:51:06Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -19099,8 +19099,8 @@
       "id": "kernel-1863",
       "workstream": "kernel",
       "title": "Process lifecycle · Define ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
