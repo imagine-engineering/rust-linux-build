@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T12:43:28Z",
+  "snapshotUpdatedAt": "2026-12-08T12:47:50Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18338,8 +18338,8 @@
       "id": "kernel-1773",
       "workstream": "kernel",
       "title": "Overlay filesystem · Develop ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
