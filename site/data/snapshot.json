@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T14:56:37Z",
+  "snapshotUpdatedAt": "2026-12-08T15:08:33Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9418,8 +9418,8 @@
       "id": "kernel-850",
       "workstream": "kernel",
       "title": "Virtual memory · Prepare build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
