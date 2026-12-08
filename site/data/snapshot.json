@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T16:02:34Z",
+  "snapshotUpdatedAt": "2026-12-08T16:06:20Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9318,8 +9318,8 @@
       "id": "kernel-840",
       "workstream": "kernel",
       "title": "Virtual memory · Implement ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
