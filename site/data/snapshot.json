@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T11:54:24Z",
+  "snapshotUpdatedAt": "2026-12-08T12:00:06Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18268,8 +18268,8 @@
       "id": "kernel-1766",
       "workstream": "kernel",
       "title": "Overlay filesystem · Develop memory handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
