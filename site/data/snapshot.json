@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T19:11:22Z",
+  "snapshotUpdatedAt": "2026-12-08T19:27:22Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9398,8 +9398,8 @@
       "id": "kernel-848",
       "workstream": "kernel",
       "title": "Virtual memory · Review legacy code retirement",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
