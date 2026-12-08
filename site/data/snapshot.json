@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T12:59:53Z",
+  "snapshotUpdatedAt": "2026-12-08T13:02:33Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18368,8 +18368,8 @@
       "id": "kernel-1776",
       "workstream": "kernel",
       "title": "Overlay filesystem · Review core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
