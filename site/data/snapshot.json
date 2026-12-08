@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-07T16:38:41Z",
+  "snapshotUpdatedAt": "2026-12-08T11:30:07Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18028,8 +18028,8 @@
       "id": "kernel-1741",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Review core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -18038,8 +18038,8 @@
       "id": "kernel-1742",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Develop memory handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -18048,8 +18048,8 @@
       "id": "kernel-1743",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Develop ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -18058,8 +18058,8 @@
       "id": "kernel-1744",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -18068,8 +18068,8 @@
       "id": "kernel-1745",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
