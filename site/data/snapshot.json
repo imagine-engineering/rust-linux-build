@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T15:27:53Z",
+  "snapshotUpdatedAt": "2026-12-08T15:34:08Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -9288,8 +9288,8 @@
       "id": "kernel-837",
       "workstream": "kernel",
       "title": "Virtual memory · Implement result reporting",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
