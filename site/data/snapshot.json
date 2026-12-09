@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-09T10:11:23Z",
+  "snapshotUpdatedAt": "2026-12-09T10:22:32Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11168,8 +11168,8 @@
       "id": "kernel-1031",
       "workstream": "kernel",
       "title": "Kernel modules · Develop module access control",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
