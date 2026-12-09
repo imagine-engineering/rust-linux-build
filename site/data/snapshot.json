@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-09T11:18:56Z",
+  "snapshotUpdatedAt": "2026-12-09T11:29:01Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -24189,8 +24189,8 @@
       "id": "kernel-2415",
       "workstream": "kernel",
       "title": "Virtualization host · Implement call flow",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
