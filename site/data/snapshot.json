@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-09T09:59:08Z",
+  "snapshotUpdatedAt": "2026-12-09T10:11:23Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11158,8 +11158,8 @@
       "id": "kernel-1030",
       "workstream": "kernel",
       "title": "Kernel modules · Prepare module record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
