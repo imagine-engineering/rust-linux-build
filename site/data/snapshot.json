@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-08T23:51:06Z",
+  "snapshotUpdatedAt": "2026-12-09T00:17:24Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11738,8 +11738,8 @@
       "id": "kernel-1088",
       "workstream": "kernel",
       "title": "Kernel modules · Develop cleanup",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
