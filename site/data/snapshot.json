@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-09T10:22:32Z",
+  "snapshotUpdatedAt": "2026-12-09T11:18:56Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -24179,8 +24179,8 @@
       "id": "kernel-2414",
       "workstream": "kernel",
       "title": "Virtualization host · Implement lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
