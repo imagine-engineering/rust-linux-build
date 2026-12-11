@@ -12,7 +12,23 @@ export const verificationStates = {
 export const targetVerificationStates = {
   "target-not-run": "Target checks not run", "target-failed": "Target checks failed",
 };
-export const verificationFilters = { ...verificationStates, ...targetVerificationStates };
+export const annealStates = {
+  verified: "Verified", partial: "Partial coverage", pending: "Pending evidence", stale: "Stale evidence",
+  unsupported: "Unsupported", failed: "Failed", deferred: "Deferred",
+};
+export const annealScopes = {
+  "standalone-helper": "Standalone helper", "kernel-product": "Kbuild product", "server-product": "Server product",
+  "desktop-product": "Desktop product, including GPUI, Kit and Fractal", gpui: "GPUI", kit: "Kit", fractal: "Fractal",
+};
+const workstreamScopes = {
+  kernel: ["standalone-helper", "kernel-product"], server: ["server-product"],
+  desktop: ["desktop-product", "gpui", "kit", "fractal"],
+};
+export const verificationChecks = { buildVerification: "Build", parityVerification: "Parity", contractVerification: "Contracts" };
+export const checkStates = { "not-run": "Not run", verified: "Passed", failed: "Failed" };
+const annealFilters = Object.fromEntries(Object.entries(annealStates).map(([state, label]) =>
+  [`anneal-${state}`, `Anneal · ${label}`]));
+export const verificationFilters = { ...verificationStates, ...targetVerificationStates, ...annealFilters };
 export const designStates = {
   ready: "Design ready", conditional: "Design conditional",
   incomplete: "Design incomplete", unknown: "Design readiness unclear",
@@ -43,7 +59,8 @@ export function writeFilters(params, filters) {
 
 export function matchesVerification(task, verification) {
   return verification === "all" || task.verification === verification ||
-    (task.targetVerification ? "target-" + task.targetVerification === verification : false);
+    (task.targetVerification ? "target-" + task.targetVerification === verification : false) ||
+    (task.anneal ? "anneal-" + task.anneal.status === verification : false);
 }
 
 export function taskView(tasks, filters) {
@@ -85,6 +102,31 @@ function publicLink(link) {
   }
 }
 
+function validAnneal(anneal, workstream) {
+  if (!objectWithKeys(anneal, ["status", "scopes"]) || typeof anneal.status !== "string" ||
+      !Object.hasOwn(annealStates, anneal.status) || !Array.isArray(anneal.scopes) || !anneal.scopes.length) return false;
+  const seen = new Set();
+  for (const item of anneal.scopes) {
+    const keys = ["scope", "status"];
+    if (item && Object.hasOwn(item, "coverage")) keys.push("coverage");
+    if (item && Object.hasOwn(item, "evidence")) keys.push("evidence");
+    if (!objectWithKeys(item, keys) || !workstreamScopes[workstream]?.includes(item.scope) || seen.has(item.scope) ||
+        typeof item.status !== "string" || !Object.hasOwn(annealStates, item.status)) return false;
+    seen.add(item.scope);
+    if (keys.includes("coverage")) {
+      if (!objectWithKeys(item.coverage, ["verified", "total"])) return false;
+      const { verified, total } = item.coverage;
+      if (!Number.isSafeInteger(total) || !Number.isSafeInteger(verified) || total < 1 ||
+          verified < 0 || verified > total || (verified === total) !== (item.status === "verified")) return false;
+    }
+    if (item.status === "verified" && !keys.includes("coverage")) return false;
+    if (keys.includes("evidence") && (item.status !== "verified" || typeof item.evidence !== "string" ||
+        !/^https:\/\/github\.com\/imagine-engineering\/rust-linux-build\/(?:(?:issues|pull)\/[1-9][0-9]{0,8}|commit\/[0-9a-f]{40})$/u.test(item.evidence))) return false;
+  }
+  const allVerified = anneal.scopes.every(item => item.status === "verified");
+  return (anneal.status === "verified") === allVerified;
+}
+
 export function validateSnapshot(snapshot) {
   if (!objectWithKeys(snapshot, ["schema", "snapshotUpdatedAt", "tasks"]) ||
       snapshot.schema !== "rust-linux-build.snapshot/v1" || !Array.isArray(snapshot.tasks)) {
@@ -101,8 +143,13 @@ export function validateSnapshot(snapshot) {
     const keys = ["id", "workstream", "title", "status", "blocked", "verification", "design", "links"];
     if (task && Object.hasOwn(task, "summary")) keys.push("summary");
     if (task && Object.hasOwn(task, "targetVerification")) keys.push("targetVerification");
+    if (task && Object.hasOwn(task, "anneal")) keys.push("anneal");
+    const checks = Object.keys(verificationChecks).filter(key => task && Object.hasOwn(task, key));
+    keys.push(...checks);
     if (!objectWithKeys(task, keys) ||
         (keys.includes("targetVerification") && !["not-run", "verified", "failed"].includes(task.targetVerification)) ||
+        (keys.includes("anneal") && !validAnneal(task.anneal, task.workstream)) ||
+        checks.some(key => typeof task[key] !== "string" || !Object.hasOwn(checkStates, task[key])) ||
         !Object.hasOwn(workstreams, task.workstream) || typeof task.id !== "string" ||
         !/^(kernel|server|desktop)-\d{3,6}$/u.test(task.id) || !task.id.startsWith(task.workstream + "-") || seen.has(task.id) ||
         !validText(task.title, 110) || (keys.includes("summary") && !validText(task.summary, 360)) ||

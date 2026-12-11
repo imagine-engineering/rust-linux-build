@@ -1,6 +1,7 @@
 import {
+  annealScopes, annealStates, checkStates,
   defaults, designStates, matchesVerification, readFilters, statuses, taskView, validateSnapshot,
-  verificationFilters, verificationStates, workstreams, writeFilters,
+  verificationChecks, verificationFilters, verificationStates, workstreams, writeFilters,
 } from "./model.mjs";
 import { loadContributions } from "./intake.mjs";
 
@@ -155,6 +156,10 @@ function badges(task) {
   if (task.targetVerification && task.verification !== `target-${task.targetVerification}`) {
     entries.push(element("span", "badge", verificationFilters[`target-${task.targetVerification}`]));
   }
+  for (const [key, label] of Object.entries(verificationChecks)) {
+    if (task[key]) entries.push(element("span", "badge", `${label} · ${checkStates[task[key]]}`));
+  }
+  if (task.anneal) entries.push(element("span", "badge", verificationFilters[`anneal-${task.anneal.status}`]));
   if (task.design) entries.push(element("span", "badge", designStates[task.design]));
   return entries;
 }
@@ -169,6 +174,18 @@ function showDetail(task, trigger) {
   if (task.summary) dialog.setAttribute("aria-describedby", summary.id);
   else dialog.removeAttribute("aria-describedby");
   get("detail-badges").replaceChildren(...badges(task));
+  const scopes = get("detail-anneal");
+  scopes.replaceChildren(...(task.anneal?.scopes ?? []).map(scope => {
+    const coverage = scope.coverage ? ` (${scope.coverage.verified} of ${scope.coverage.total} obligations)` : "";
+    const item = element("li", "", `${annealScopes[scope.scope]} · ${annealStates[scope.status]}${coverage}`);
+    if (scope.evidence) {
+      const link = element("a", "", "Public evidence");
+      link.href = scope.evidence;
+      item.append(" · ", link);
+    }
+    return item;
+  }));
+  scopes.hidden = !scopes.childElementCount;
   const links = get("detail-links");
   const publicLinks = task.links.map(({ label, url }) => [label, url]);
   const supplemental = contributions?.get(task.id);

@@ -79,3 +79,32 @@ test("accepts a title-only row from the approved expansion", () => {
   assert.throws(() => validateSnapshot({ ...document, tasks: [{ ...row, scope: "private" }] }));
   assert.throws(() => validateSnapshot({ ...document, tasks: [{ ...row, task: "private:1.1" }] }));
 });
+
+test("keeps scoped Anneal coverage separate from host, build, parity, contract and runtime checks", () => {
+  const scoped = { ...tasks[0], buildVerification: "verified", parityVerification: "verified",
+    contractVerification: "verified", targetVerification: "not-run", anneal: { status: "partial", scopes: [
+      { scope: "standalone-helper", status: "verified", coverage: { verified: 1, total: 1 } },
+      { scope: "kernel-product", status: "pending" },
+    ] } };
+  assert.doesNotThrow(() => validateSnapshot({ ...document, tasks: [scoped] }));
+  for (const verification of ["host-checked", "target-not-run", "anneal-partial"]) {
+    assert.equal(taskView([scoped], { ...defaults, verification }).matches.length, 1);
+  }
+  assert.equal(taskView([scoped], { ...defaults, verification: "anneal-verified" }).matches.length, 0);
+  assert.equal(taskView([tasks[0]], { ...defaults, verification: "anneal-pending" }).matches.length, 0);
+});
+
+test("rejects an Anneal pass without complete approved coverage and private fields inside Anneal", () => {
+  const scope = { scope: "kernel-product", status: "verified", coverage: { verified: 2, total: 2 } };
+  const row = { ...tasks[0], anneal: { status: "verified", scopes: [scope] } };
+  assert.doesNotThrow(() => validateSnapshot({ ...document, tasks: [row] }));
+  for (const item of [
+    { ...scope, coverage: undefined }, { ...scope, coverage: { verified: 1, total: 2 } },
+    { ...scope, coverage: { verified: 2, total: 2, config: "private" } },
+    { ...scope, scope: "desktop-product" }, { ...scope, privateReceipt: "raw/receipt.json" },
+    { ...scope, evidence: "https://github.com/imagine-engineering/rust-linux-build/issues/1?private=receipt" },
+    { ...scope, evidence: "https://github.com/imagine-engineering/rust-linux/issues/1" },
+  ]) {
+    assert.throws(() => validateSnapshot({ ...document, tasks: [{ ...row, anneal: { status: "verified", scopes: [item] } }] }));
+  }
+});
