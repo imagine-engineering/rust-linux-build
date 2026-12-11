@@ -1,0 +1,99 @@
+name: Hourly dashboard refresh
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: hourly-dashboard-refresh
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: dashboard-refresh
+    permissions:
+      contents: read
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Prepare validated public snapshot
+        env:
+          PLAN_KEY: ${{ secrets.PLAN_READ_SSH }}
+          KERNEL_KEY: ${{ secrets.KERNEL_READ_SSH }}
+          PLAN_REPO: ${{ secrets.PLAN_REPO }}
+          PLAN_BRANCH: ${{ secrets.PLAN_BRANCH }}
+          KERNEL_REPO: ${{ secrets.KERNEL_REPO }}
+          KERNEL_BRANCH: ${{ secrets.KERNEL_BRANCH }}
+          VALIDATOR_TREE: ${{ secrets.VALIDATOR_TREE }}
+        run: |
+          if ! bash scripts/refresh-snapshot.sh "$RUNNER_TEMP/validated" >/dev/null 2>&1; then
+            echo "::error::Snapshot preparation or validation failed."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validated-public-snapshot
+          path: ${{ runner.temp }}/validated/snapshot.json
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: validated-public-snapshot
+          path: ${{ runner.temp }}/validated
+      - name: Publish and verify live snapshot
+        env:
+          VALIDATED_BASE: ${{ needs.validate.outputs.base }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$VALIDATED_BASE"
+          file=site/data/snapshot.json
+          candidate="$RUNNER_TEMP/validated/snapshot.json"
+          node scripts/check-refresh.mjs "$file" "$candidate" >/dev/null 2>&1
+          if ! cmp -s "$candidate" "$file"; then
+            cp "$candidate" "$file"
+            git add -- "$file"
+            test "$(git diff --cached --name-only)" = "$file"
+            git -c user.name=asvegah -c user.email=37585803+asvegah@users.noreply.github.com \
+              commit -qm 'Refresh reviewed progress snapshot'
+            git push origin HEAD:refs/heads/main
+          fi
+          expected=$(sha256sum "$file" | cut -d' ' -f1)
+          url="https://imagine-engineering.github.io/rust-linux-build/data/snapshot.json"
+          live_matches() {
+            curl -fsSL --max-time 15 "$url?refresh=$GITHUB_RUN_ID-$1" -o "$RUNNER_TEMP/live.json" &&
+              cmp -s "$candidate" "$RUNNER_TEMP/live.json"
+          }
+          if ! live_matches initial; then
+            gh workflow run pages.yml --ref main
+            for attempt in $(seq 1 60); do
+              sleep 6
+              if live_matches "$attempt"; then break; fi
+            done
+          fi
+          live_matches final
+          echo "Verified live public snapshot SHA-256: $expected"
