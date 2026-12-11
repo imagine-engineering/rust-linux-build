@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-11T10:50:14Z",
+  "snapshotUpdatedAt": "2026-12-11T11:27:51Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -168,8 +168,8 @@
       "id": "kernel-072",
       "workstream": "kernel",
       "title": "Kernel integration · Implement core behavior",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -178,7 +178,7 @@
       "id": "kernel-073",
       "workstream": "kernel",
       "title": "Kernel integration · Implement result reporting",
-      "status": "implemented",
+      "status": "unclear",
       "verification": "unknown",
       "blocked": false,
       "design": null,
@@ -24636,8 +24636,8 @@
       "id": "kernel-2462",
       "workstream": "kernel",
       "title": "x86 virtualization · Verify x86 verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -24656,8 +24656,8 @@
       "id": "kernel-2464",
       "workstream": "kernel",
       "title": "x86 virtualization · Prepare record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -26916,8 +26916,8 @@
       "id": "server-001",
       "workstream": "server",
       "title": "Build the shared userspace base",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": [],
