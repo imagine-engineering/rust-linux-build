@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-09T12:10:16Z",
+  "snapshotUpdatedAt": "2026-12-11T10:50:14Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -2652,7 +2652,24 @@
       "verification": "host-checked",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "pending",
+        "scopes": [
+          {
+            "scope": "standalone-helper",
+            "status": "pending",
+            "coverage": {
+              "verified": 0,
+              "total": 1
+            }
+          },
+          {
+            "scope": "kernel-product",
+            "status": "pending"
+          }
+        ]
+      }
     },
     {
       "id": "kernel-1702",
@@ -26904,7 +26921,16 @@
       "blocked": false,
       "design": null,
       "links": [],
-      "summary": "Pin and build the common userspace base used by Server and Desktop."
+      "summary": "Pin and build the common userspace base used by Server and Desktop.",
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "server-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-001",
@@ -26915,7 +26941,16 @@
       "blocked": false,
       "design": null,
       "links": [],
-      "summary": "Pin the Linux desktop workspace and validate an editable input on Wayland."
+      "summary": "Pin the Linux desktop workspace and validate an editable input on Wayland.",
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-002",
@@ -26925,7 +26960,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-003",
@@ -26935,7 +26979,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-004",
@@ -26945,7 +26998,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-005",
@@ -26955,7 +27017,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-006",
@@ -26965,7 +27036,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-007",
@@ -26975,7 +27055,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-008",
@@ -26985,7 +27074,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-009",
@@ -26995,7 +27093,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-010",
@@ -27005,7 +27112,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-011",
@@ -27015,7 +27131,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-012",
@@ -27025,7 +27150,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-013",
@@ -27035,7 +27169,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-014",
@@ -27045,7 +27188,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-015",
@@ -27055,7 +27207,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-016",
@@ -27065,7 +27226,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-017",
@@ -27075,7 +27245,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-018",
@@ -27085,7 +27264,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-019",
@@ -27095,7 +27283,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-020",
@@ -27105,7 +27302,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-021",
@@ -27115,7 +27321,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-022",
@@ -27125,7 +27340,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-023",
@@ -27135,7 +27359,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-024",
@@ -27145,7 +27378,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-025",
@@ -27155,7 +27397,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-026",
@@ -27165,7 +27416,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-027",
@@ -27175,7 +27435,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-028",
@@ -27185,7 +27454,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-029",
@@ -27195,7 +27473,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-030",
@@ -27205,7 +27492,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-031",
@@ -27215,7 +27511,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-032",
@@ -27225,7 +27530,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-033",
@@ -27235,7 +27549,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-034",
@@ -27245,7 +27568,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-035",
@@ -27255,7 +27587,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-036",
@@ -27265,7 +27606,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-037",
@@ -27275,7 +27625,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-038",
@@ -27285,7 +27644,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-039",
@@ -27295,7 +27663,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-040",
@@ -27305,7 +27682,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-041",
@@ -27315,7 +27701,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-042",
@@ -27325,7 +27720,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-043",
@@ -27335,7 +27739,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-044",
@@ -27345,7 +27758,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-045",
@@ -27355,7 +27777,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-046",
@@ -27365,7 +27796,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-047",
@@ -27375,7 +27815,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-048",
@@ -27385,7 +27834,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-049",
@@ -27395,7 +27853,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-050",
@@ -27405,7 +27872,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-051",
@@ -27415,7 +27891,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-052",
@@ -27425,7 +27910,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-053",
@@ -27435,7 +27929,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-054",
@@ -27445,7 +27948,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-055",
@@ -27455,7 +27967,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-056",
@@ -27465,7 +27986,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-057",
@@ -27475,7 +28005,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-058",
@@ -27485,7 +28024,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-059",
@@ -27495,7 +28043,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-060",
@@ -27505,7 +28062,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-061",
@@ -27515,7 +28081,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-062",
@@ -27525,7 +28100,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-063",
@@ -27535,7 +28119,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-064",
@@ -27545,7 +28138,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-065",
@@ -27555,7 +28157,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-066",
@@ -27565,7 +28176,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-067",
@@ -27575,7 +28195,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-068",
@@ -27585,7 +28214,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-069",
@@ -27595,7 +28233,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-070",
@@ -27605,7 +28252,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-071",
@@ -27615,7 +28271,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-072",
@@ -27625,7 +28290,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-073",
@@ -27635,7 +28309,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-074",
@@ -27645,7 +28328,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     },
     {
       "id": "desktop-075",
@@ -27655,7 +28347,16 @@
       "verification": "not-run",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "deferred",
+        "scopes": [
+          {
+            "scope": "desktop-product",
+            "status": "deferred"
+          }
+        ]
+      }
     }
   ]
 }
