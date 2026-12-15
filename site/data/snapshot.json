@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-12T05:52:23Z",
+  "snapshotUpdatedAt": "2026-12-15T13:55:06Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -1678,8 +1678,8 @@
       "id": "kernel-049",
       "workstream": "kernel",
       "title": "Kernel verification · Implement core behavior",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -1948,8 +1948,8 @@
       "id": "kernel-329",
       "workstream": "kernel",
       "title": "Memory allocation · Implement memory handling",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -1978,8 +1978,8 @@
       "id": "kernel-360",
       "workstream": "kernel",
       "title": "Synchronization · Develop concurrency",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2008,8 +2008,8 @@
       "id": "kernel-379",
       "workstream": "kernel",
       "title": "Synchronization · Develop memory layout",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2038,8 +2038,8 @@
       "id": "kernel-400",
       "workstream": "kernel",
       "title": "Synchronization · Develop admission checks",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2068,8 +2068,8 @@
       "id": "kernel-425",
       "workstream": "kernel",
       "title": "Synchronization · Develop resource lifetime",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2108,8 +2108,8 @@
       "id": "kernel-448",
       "workstream": "kernel",
       "title": "Synchronization · Develop admission checks",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2138,8 +2138,8 @@
       "id": "kernel-473",
       "workstream": "kernel",
       "title": "Synchronization · Develop queue handling",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2168,8 +2168,8 @@
       "id": "kernel-504",
       "workstream": "kernel",
       "title": "Synchronization · Develop queue handling",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2338,8 +2338,8 @@
       "id": "kernel-537",
       "workstream": "kernel",
       "title": "Synchronization · Develop queue handling",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2348,8 +2348,8 @@
       "id": "kernel-579",
       "workstream": "kernel",
       "title": "Synchronization · Develop queue handling",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
