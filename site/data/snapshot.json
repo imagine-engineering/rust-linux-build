@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-15T13:55:06Z",
+  "snapshotUpdatedAt": "2026-12-16T06:58:31Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18099,7 +18099,16 @@
       "verification": "unknown",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "pending",
+        "scopes": [
+          {
+            "scope": "kernel-product",
+            "status": "pending"
+          }
+        ]
+      }
     },
     {
       "id": "kernel-1747",
