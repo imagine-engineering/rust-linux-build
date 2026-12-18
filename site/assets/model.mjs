@@ -3,18 +3,36 @@ export const statuses = {
   implemented: "Implemented", "in-progress": "In progress", todo: "To do", unclear: "Status unclear",
 };
 export const verificationStates = {
-  "not-run": "Not run",
+  "not-run": "Host checks not run",
   "host-checked": "Host checks passed",
   "target-verified": "Target verified",
-  failed: "Verification failed",
-  unknown: "Verification unclear",
+  failed: "Host checks failed",
+  unknown: "Host checks unclear",
 };
-export const targetVerificationStates = {
-  "target-not-run": "Target checks not run", "target-failed": "Target checks failed",
+export const hostCheckStates = {
+  "host-checked": "Host checks passed",
+  "not-run": "Host checks not run",
+  failed: "Host checks failed",
+  unknown: "Host checks unclear",
+};
+export const targetCheckStates = {
+  "target-verified": "Target verified",
+  "target-not-run": "Target checks not run",
+  "target-failed": "Target checks failed",
 };
 export const annealStates = {
   verified: "Verified", partial: "Partial coverage", pending: "Pending evidence", stale: "Stale evidence",
   unsupported: "Unsupported", failed: "Failed", deferred: "Deferred",
+};
+export const formalVerificationStates = {
+  "not-run": "Not run",
+  verified: "Verified",
+  partial: "Partial coverage",
+  pending: "Pending evidence",
+  stale: "Stale evidence",
+  failed: "Failed",
+  unsupported: "Unsupported",
+  deferred: "Deferred",
 };
 export const annealScopes = {
   "standalone-helper": "Standalone helper", "kernel-product": "Kbuild product", "server-product": "Server product",
@@ -26,14 +44,21 @@ const workstreamScopes = {
 };
 export const verificationChecks = { buildVerification: "Build", parityVerification: "Parity", contractVerification: "Contracts" };
 export const checkStates = { "not-run": "Not run", verified: "Passed", failed: "Failed" };
-const annealFilters = Object.fromEntries(Object.entries(annealStates).map(([state, label]) =>
-  [`anneal-${state}`, `Anneal · ${label}`]));
-export const verificationFilters = { ...verificationStates, ...targetVerificationStates, ...annealFilters };
+const checkKeyPrefixes = { buildVerification: "build", parityVerification: "parity", contractVerification: "contract" };
+const checkOptionOrder = ["verified", "not-run", "failed"];
+const extraCheckFilters = Object.fromEntries(
+  Object.entries(verificationChecks).flatMap(([field, label]) =>
+    checkOptionOrder.map(state => [
+      `${checkKeyPrefixes[field]}-${state}`,
+      `${label} ${checkStates[state].toLowerCase()}`,
+    ]))
+);
+export const checkFilters = { ...hostCheckStates, ...targetCheckStates, ...extraCheckFilters };
 export const designStates = {
   ready: "Design ready", conditional: "Design conditional",
   incomplete: "Design incomplete", unknown: "Design readiness unclear",
 };
-export const defaults = { workstream: "all", status: "all", verification: "all", q: "" };
+export const defaults = { workstream: "all", status: "all", verification: "all", checks: "all", q: "" };
 
 function withFallback(value, options) {
   return Object.hasOwn(options, value) ? value : "all";
@@ -44,23 +69,91 @@ export function readFilters(params) {
   return {
     workstream: withFallback(params.get("workstream"), workstreams),
     status: withFallback(params.get("status"), statusOptions),
-    verification: withFallback(params.get("verification"), verificationFilters),
+    verification: withFallback(params.get("verification"), formalVerificationStates),
+    checks: withFallback(params.get("checks"), checkFilters),
     q: (params.get("q") ?? "").slice(0, 160),
   };
 }
 
 export function writeFilters(params, filters) {
   for (const [key, defaultValue] of Object.entries(defaults)) {
-    if (filters[key] === defaultValue) params.delete(key);
-    else params.set(key, filters[key]);
+    const value = filters[key] ?? defaultValue;
+    if (value === defaultValue) params.delete(key);
+    else params.set(key, value);
   }
   return params;
 }
 
-export function matchesVerification(task, verification) {
-  return verification === "all" || task.verification === verification ||
-    (task.targetVerification ? "target-" + task.targetVerification === verification : false) ||
-    (task.anneal ? "anneal-" + task.anneal.status === verification : false);
+export function formalVerificationState(task) {
+  return task.anneal ? task.anneal.status : "not-run";
+}
+
+export function matchesFormalVerification(task, verification) {
+  return verification === "all" || formalVerificationState(task) === verification;
+}
+
+export function matchesCheck(task, check) {
+  if (check === "all") return true;
+  if (Object.hasOwn(hostCheckStates, check)) return task.verification === check;
+  if (check === "target-verified") {
+    return task.verification === "target-verified" || task.targetVerification === "verified";
+  }
+  if (check === "target-not-run") return task.targetVerification === "not-run";
+  if (check === "target-failed") return task.targetVerification === "failed";
+  for (const [field, prefix] of Object.entries(checkKeyPrefixes)) {
+    if (check.startsWith(`${prefix}-`)) return task[field] === check.slice(prefix.length + 1);
+  }
+  return false;
+}
+
+export function availableCheckFilters(tasks, selected = "all") {
+  const result = {};
+  for (const [key, label] of Object.entries(checkFilters)) {
+    if (key === selected || tasks.some(task => matchesCheck(task, key))) {
+      result[key] = label;
+    }
+  }
+  return result;
+}
+
+export function taskChecks(task) {
+  const items = [];
+  if (task.verification === "target-verified") {
+    items.push({ dimension: "target", label: "Target runtime", value: "verified", text: "Target verified", badge: "Target verified" });
+  } else {
+    const hostText = { "host-checked": "Host checks passed", "not-run": "Not run", failed: "Failed", unknown: "Unclear" };
+    const hostBadge = { "host-checked": "Host checks passed", "not-run": "Host: Not run", failed: "Host: Failed", unknown: "Host: Unclear" };
+    items.push({
+      dimension: "host",
+      label: "Host checks",
+      value: task.verification,
+      text: hostText[task.verification],
+      badge: hostBadge[task.verification],
+    });
+  }
+  if (task.targetVerification && !(task.verification === "target-verified" && task.targetVerification === "verified")) {
+    const targetText = { verified: "Target verified", "not-run": "Not run", failed: "Failed" };
+    const targetBadge = { verified: "Target verified", "not-run": "Target: Not run", failed: "Target: Failed" };
+    items.push({
+      dimension: "target",
+      label: "Target runtime",
+      value: task.targetVerification,
+      text: targetText[task.targetVerification],
+      badge: targetBadge[task.targetVerification],
+    });
+  }
+  for (const [key, label] of Object.entries(verificationChecks)) {
+    if (task[key]) {
+      items.push({
+        dimension: checkKeyPrefixes[key],
+        label,
+        value: task[key],
+        text: checkStates[task[key]],
+        badge: `${label}: ${checkStates[task[key]]}`,
+      });
+    }
+  }
+  return items;
 }
 
 export function taskView(tasks, filters) {
@@ -71,12 +164,15 @@ export function taskView(tasks, filters) {
     counts[task.status]++;
     if (task.blocked) counts.blocked++;
   }
+  const verification = filters.verification ?? "all";
+  const checks = filters.checks ?? "all";
   const matches = scoped.filter(task => {
     const statusMatches = filters.status === "all" ||
       (filters.status === "blocked" ? task.blocked : task.status === filters.status);
-    const verificationMatches = matchesVerification(task, filters.verification);
+    const verificationMatches = matchesFormalVerification(task, verification);
+    const checksMatches = matchesCheck(task, checks);
     const text = [task.id, task.title].join(" ").toLowerCase();
-    return statusMatches && verificationMatches && words.every(word => text.includes(word));
+    return statusMatches && verificationMatches && checksMatches && words.every(word => text.includes(word));
   });
   return { matches, counts, total: scoped.length };
 }

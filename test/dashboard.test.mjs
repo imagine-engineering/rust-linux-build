@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaults, readFilters, taskView, validateSnapshot, writeFilters } from "../site/assets/model.mjs";
+import {
+  availableCheckFilters, defaults, formalVerificationState, formalVerificationStates,
+  readFilters, taskChecks, taskView, validateSnapshot, writeFilters,
+} from "../site/assets/model.mjs";
 
 function example(id, workstream, title, status, verification, blocked = false) {
   return { id, workstream, title, status, verification, blocked, design: "ready", links: [], summary: "Test example" };
@@ -20,22 +23,55 @@ test("counts each primary status once, with blockers shown independently", () =>
   assert.equal(total, 4);
 });
 
-test("combines filters within a workstream and keeps its totals stable", () => {
+test("combines independent formal verification and checks filters within a workstream", () => {
   const view = taskView(tasks, {
-    workstream: "kernel", status: "blocked", q: "LANE RUN", verification: "not-run",
+    workstream: "kernel", status: "blocked", q: "LANE RUN", verification: "not-run", checks: "not-run",
   });
   assert.deepEqual(view.matches.map(task => task.id), ["kernel-002"]);
   assert.equal(view.total, 2);
   assert.equal(view.counts.implemented, 1);
+  assert.equal(taskView(tasks, { ...defaults, verification: "not-run", checks: "host-checked" }).matches.length, 1);
+  assert.equal(taskView(tasks, { ...defaults, verification: "verified", checks: "host-checked" }).matches.length, 0);
   assert.equal(taskView(tasks, { ...defaults, q: "desktop-001" }).matches.length, 1);
   assert.equal(taskView(tasks, { ...defaults, workstream: "server", status: "implemented" }).matches.length, 0);
 });
 
-test("restores shareable filter state and ignores unknown choices", () => {
-  const filters = readFilters(new URLSearchParams("workstream=desktop&status=bogus&verification=unknown&q=window"));
-  assert.deepEqual(filters, { workstream: "desktop", status: "all", verification: "unknown", q: "window" });
+test("restores shareable filter state for verification and checks independently and ignores unknown choices", () => {
+  const filters = readFilters(new URLSearchParams("workstream=desktop&status=bogus&verification=deferred&checks=unknown&q=window"));
+  assert.deepEqual(filters, {
+    workstream: "desktop", status: "all", verification: "deferred", checks: "unknown", q: "window",
+  });
   const params = writeFilters(new URLSearchParams("status=bad&other=kept"), filters);
-  assert.equal(params.toString(), "other=kept&workstream=desktop&verification=unknown&q=window");
+  assert.equal(params.toString(), "other=kept&workstream=desktop&verification=deferred&checks=unknown&q=window");
+
+  const rejectedMixed = readFilters(new URLSearchParams("verification=host-checked&checks=anneal-verified"));
+  assert.deepEqual(rejectedMixed, defaults);
+});
+
+test("maps Formal verification exclusively to task.anneal so stage breakdowns are mutually exclusive", () => {
+  const stageTasks = [
+    example("kernel-001", "kernel", "Unverified host-checked task", "implemented", "host-checked"),
+    {
+      ...example("kernel-002", "kernel", "Stale Anneal task", "implemented", "host-checked"),
+      anneal: { status: "stale", scopes: [{ scope: "standalone-helper", status: "stale" }] },
+    },
+    {
+      ...example("kernel-003", "kernel", "Verified Anneal task", "implemented", "host-checked"),
+      anneal: { status: "verified", scopes: [{ scope: "kernel-product", status: "verified", coverage: { verified: 2, total: 2 } }] },
+    },
+  ];
+  assert.equal(formalVerificationState(stageTasks[0]), "not-run");
+  assert.equal(formalVerificationState(stageTasks[1]), "stale");
+  assert.equal(formalVerificationState(stageTasks[2]), "verified");
+  assert.deepEqual(Object.values(formalVerificationStates), [
+    "Not run", "Verified", "Partial coverage", "Pending evidence", "Stale evidence", "Failed", "Unsupported", "Deferred",
+  ]);
+  const sum = Object.keys(formalVerificationStates)
+    .reduce((total, state) => total + stageTasks.filter(task => formalVerificationState(task) === state).length, 0);
+  assert.equal(sum, stageTasks.length);
+  assert.equal(taskView(stageTasks, { ...defaults, verification: "not-run" }).matches.length, 1);
+  assert.equal(taskView(stageTasks, { ...defaults, verification: "stale" }).matches.length, 1);
+  assert.equal(taskView(stageTasks, { ...defaults, verification: "verified" }).matches.length, 1);
 });
 
 test("accepts an empty snapshot and rejects duplicate rows or an invalid timestamp", () => {
@@ -61,15 +97,20 @@ test("rejects private or unsafe links and fields outside the public schema", () 
   assert.doesNotThrow(() => validateSnapshot({ ...document, tasks: [task] }));
 });
 
-test("displays explicit target evidence independently of host verification", () => {
+test("displays explicit target evidence independently of host checks and formal verification", () => {
   const host = { ...tasks[0], targetVerification: "not-run" };
   const both = { ...host, targetVerification: "verified" };
   assert.doesNotThrow(() => validateSnapshot({ ...document, tasks: [host] }));
   assert.throws(() => validateSnapshot({ ...document, tasks: [{ ...host, targetVerification: "pending-raw" }] }));
-  assert.equal(taskView([host], { ...defaults, verification: "host-checked" }).matches.length, 1);
-  assert.equal(taskView([host], { ...defaults, verification: "target-not-run" }).matches.length, 1);
-  assert.equal(taskView([host], { ...defaults, verification: "target-verified" }).matches.length, 0);
-  assert.equal(taskView([both], { ...defaults, verification: "target-verified" }).matches.length, 1);
+  assert.equal(taskView([host], { ...defaults, checks: "host-checked" }).matches.length, 1);
+  assert.equal(taskView([host], { ...defaults, checks: "target-not-run" }).matches.length, 1);
+  assert.equal(taskView([host], { ...defaults, checks: "target-verified" }).matches.length, 0);
+  assert.equal(taskView([both], { ...defaults, checks: "target-verified" }).matches.length, 1);
+  assert.equal(taskView([both], { ...defaults, verification: "not-run", checks: "target-verified" }).matches.length, 1);
+  assert.deepEqual(
+    taskChecks({ ...tasks[0], verification: "target-verified", targetVerification: "verified" }).map(item => [item.label, item.text]),
+    [["Target runtime", "Target verified"]],
+  );
   assert.equal(taskView([host], { ...defaults, q: host.summary }).matches.length, 0);
 });
 
@@ -81,17 +122,49 @@ test("accepts a title-only row from the approved expansion", () => {
 });
 
 test("keeps scoped Anneal coverage separate from host, build, parity, contract and runtime checks", () => {
-  const scoped = { ...tasks[0], buildVerification: "verified", parityVerification: "verified",
-    contractVerification: "verified", targetVerification: "not-run", anneal: { status: "partial", scopes: [
-      { scope: "standalone-helper", status: "verified", coverage: { verified: 1, total: 1 } },
-      { scope: "kernel-product", status: "pending" },
-    ] } };
+  const scoped = {
+    ...tasks[0],
+    buildVerification: "verified",
+    parityVerification: "verified",
+    contractVerification: "failed",
+    targetVerification: "not-run",
+    anneal: {
+      status: "partial",
+      scopes: [
+        { scope: "standalone-helper", status: "verified", coverage: { verified: 1, total: 1 } },
+        { scope: "kernel-product", status: "pending" },
+      ],
+    },
+  };
   assert.doesNotThrow(() => validateSnapshot({ ...document, tasks: [scoped] }));
-  for (const verification of ["host-checked", "target-not-run", "anneal-partial"]) {
-    assert.equal(taskView([scoped], { ...defaults, verification }).matches.length, 1);
+  assert.equal(taskView([scoped], { ...defaults, verification: "partial" }).matches.length, 1);
+  assert.equal(taskView([scoped], { ...defaults, verification: "verified" }).matches.length, 0);
+  assert.equal(taskView([tasks[0]], { ...defaults, verification: "pending" }).matches.length, 0);
+  for (const checks of ["host-checked", "target-not-run", "build-verified", "parity-verified", "contract-failed"]) {
+    assert.equal(taskView([scoped], { ...defaults, checks }).matches.length, 1);
   }
-  assert.equal(taskView([scoped], { ...defaults, verification: "anneal-verified" }).matches.length, 0);
-  assert.equal(taskView([tasks[0]], { ...defaults, verification: "anneal-pending" }).matches.length, 0);
+  assert.equal(taskView([scoped], { ...defaults, verification: "partial", checks: "build-verified" }).matches.length, 1);
+  assert.equal(taskView([scoped], { ...defaults, verification: "not-run", checks: "build-verified" }).matches.length, 0);
+  assert.deepEqual(
+    taskChecks(scoped).map(item => [item.label, item.text]),
+    [
+      ["Host checks", "Host checks passed"],
+      ["Target runtime", "Not run"],
+      ["Build", "Passed"],
+      ["Parity", "Passed"],
+      ["Contracts", "Failed"],
+    ],
+  );
+});
+
+test("hides check dimensions with 0 tasks while retaining an actively selected URL filter", () => {
+  const available = availableCheckFilters(tasks);
+  assert.deepEqual(Object.keys(available), ["host-checked", "not-run", "unknown"]);
+  assert.equal(Object.hasOwn(available, "build-verified"), false);
+  assert.equal(Object.hasOwn(available, "target-verified"), false);
+
+  const preserved = availableCheckFilters(tasks, "target-verified");
+  assert.equal(Object.hasOwn(preserved, "target-verified"), true);
 });
 
 test("rejects an Anneal pass without complete approved coverage and private fields inside Anneal", () => {

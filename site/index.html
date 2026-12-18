@@ -29,7 +29,8 @@
       <button class="control mobile-toggle" type="button" id="rail-toggle" aria-expanded="false" aria-controls="rail"><svg class="glyph" aria-hidden="true"><use href="./assets/icons.svg#filter"></use></svg>Filters</button>
       <div class="selectors" id="selectors">
         <label><span class="sr-only">Status</span><select class="control" id="status-filter" disabled></select></label>
-        <label><span class="sr-only">Verification</span><select class="control" id="verification-filter" disabled></select></label>
+        <label><span class="sr-only">Formal verification (Anneal)</span><select class="control" id="verification-filter" disabled></select></label>
+        <label><span class="sr-only">Host &amp; runtime checks</span><select class="control" id="checks-filter" disabled></select></label>
       </div>
       <button class="clear" id="clear" type="button" disabled>Clear filters</button>
       <label class="search">
@@ -47,6 +48,7 @@
         </nav>
         <section aria-labelledby="stages-title">
           <h2 id="stages-title">Status</h2>
+          <p class="rail-note">Stage counts break down by Formal verification (Anneal).</p>
           <div class="stages" id="stages"></div>
           <div class="flags" id="flags"></div>
         </section>
@@ -57,6 +59,10 @@
           <h2 id="tasks-title">Tasks</h2>
           <p id="snapshot-date">Loading snapshot…</p>
         </div>
+        <p class="legend" aria-label="Verification categories">
+          <span class="legend-item"><span class="badge-tag formal">Formal</span> Formal verification (Anneal proofs)</span>
+          <span class="legend-item"><span class="badge-tag checks">Checks</span> Host, target, build, parity &amp; contract checks</span>
+        </p>
         <p class="result-count" id="result" role="status"></p>
         <div id="intake-filters" class="intake-filters" hidden>
           <label><span class="sr-only">Contributor</span><select class="control" id="contributor"></select></label>
@@ -91,9 +97,23 @@
     <div class="detail-head"><p class="task-meta" id="detail-meta"></p><button id="detail-close" class="control" type="button" autofocus>Close</button></div>
     <h2 id="detail-title"></h2>
     <p class="detail-summary" id="detail-summary"></p>
-    <div class="task-badges" id="detail-badges"></div>
-    <ul id="detail-anneal" class="detail-links" aria-label="Anneal verification scopes" hidden></ul>
-    <ul class="detail-links" id="detail-links" hidden></ul>
+    <div class="task-badges detail-primary-badges" id="detail-badges"></div>
+    <section class="detail-section" aria-labelledby="detail-formal-title">
+      <div class="detail-section-head">
+        <h3 id="detail-formal-title">Formal verification (Anneal)</h3>
+        <span id="detail-formal-status"></span>
+      </div>
+      <p class="detail-empty" id="detail-formal-empty" hidden>No Anneal proof scopes recorded yet.</p>
+      <ul id="detail-anneal" class="detail-list detail-links" aria-label="Formal verification (Anneal) scopes" hidden></ul>
+    </section>
+    <section class="detail-section" aria-labelledby="detail-checks-title">
+      <h3 id="detail-checks-title">Host &amp; runtime checks</h3>
+      <ul id="detail-checks" class="detail-list detail-checks" aria-label="Host and runtime check results"></ul>
+    </section>
+    <section class="detail-section" id="detail-links-section" aria-labelledby="detail-links-title" hidden>
+      <h3 id="detail-links-title">Links</h3>
+      <ul class="detail-links" id="detail-links"></ul>
+    </section>
   </dialog>
 </body>
 </html>

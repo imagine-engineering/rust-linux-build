@@ -1,7 +1,7 @@
 import {
-  annealScopes, annealStates, checkStates,
-  defaults, designStates, matchesVerification, readFilters, statuses, taskView, validateSnapshot,
-  verificationChecks, verificationFilters, verificationStates, workstreams, writeFilters,
+  annealScopes, annealStates, availableCheckFilters, defaults, designStates,
+  formalVerificationState, formalVerificationStates, matchesFormalVerification,
+  readFilters, statuses, taskChecks, taskView, validateSnapshot, workstreams, writeFilters,
 } from "./model.mjs";
 import { loadContributions } from "./intake.mjs";
 
@@ -13,6 +13,7 @@ const railToggle = get("rail-toggle");
 const dialog = get("detail");
 const statusFilter = get("status-filter");
 const verificationFilter = get("verification-filter");
+const checksFilter = get("checks-filter");
 const clear = get("clear");
 const contributor = get("contributor");
 const issueLabel = get("issue-label");
@@ -126,11 +127,10 @@ function setupRail() {
     breakdown.hidden = stage !== "todo";
     expand.setAttribute("aria-expanded", String(!breakdown.hidden));
     expand.setAttribute("aria-controls", breakdown.id);
-    expand.setAttribute("aria-label", `${statuses[stage]} verification breakdown`);
+    expand.setAttribute("aria-label", `${statuses[stage]} formal verification breakdown`);
     const options = new Map();
-    for (const [key, name] of Object.entries(verificationFilters)) {
-      const caption = key === "not-run" ? "Not run" : name;
-      const item = countButton(caption, "", () => update({ status: stage, verification:
+    for (const [key, name] of Object.entries(formalVerificationStates)) {
+      const item = countButton(name, "", () => update({ status: stage, verification:
         filter.status === stage && filter.verification === key ? "all" : key }));
       options.set(key, item);
       breakdown.append(item.control);
@@ -149,19 +149,41 @@ function setupRail() {
   }
 }
 
-function badges(task) {
+function formalBadge(state) {
+  const badge = element("span", `badge formal formal-${state}`, formalVerificationStates[state]);
+  badge.title = "Formal verification (Anneal)";
+  return badge;
+}
+
+function checkBadge(item, label = item.badge) {
+  const tone = item.value === "host-checked" || item.value === "verified" ? "passed" : item.value;
+  return element("span", `badge check check-${tone}`, label);
+}
+
+function stageBadges(task) {
   const entries = [element("span", `badge primary ${task.status}`, statuses[task.status])];
   if (task.blocked) entries.push(element("span", "badge blocked", "Blocked"));
-  entries.push(element("span", "badge", verificationStates[task.verification]));
-  if (task.targetVerification && task.verification !== `target-${task.targetVerification}`) {
-    entries.push(element("span", "badge", verificationFilters[`target-${task.targetVerification}`]));
-  }
-  for (const [key, label] of Object.entries(verificationChecks)) {
-    if (task[key]) entries.push(element("span", "badge", `${label} · ${checkStates[task[key]]}`));
-  }
-  if (task.anneal) entries.push(element("span", "badge", verificationFilters[`anneal-${task.anneal.status}`]));
-  if (task.design) entries.push(element("span", "badge", designStates[task.design]));
+  if (task.design) entries.push(element("span", "badge design", designStates[task.design]));
   return entries;
+}
+
+function rowBadges(task) {
+  const statusGroup = element("span", "badge-group stage-group");
+  statusGroup.append(element("span", `badge primary ${task.status}`, statuses[task.status]));
+  if (task.blocked) statusGroup.append(element("span", "badge blocked", "Blocked"));
+
+  const formalState = formalVerificationState(task);
+  const formalGroup = element("span", "badge-group formal-group");
+  formalGroup.setAttribute("aria-label", "Formal verification (Anneal)");
+  formalGroup.append(element("span", "badge-tag formal", "Formal"), formalBadge(formalState));
+
+  const checksGroup = element("span", "badge-group checks-group");
+  checksGroup.setAttribute("aria-label", "Host and runtime checks");
+  checksGroup.append(element("span", "badge-tag checks", "Checks"), ...taskChecks(task).map(item => checkBadge(item)));
+
+  const groups = [statusGroup, formalGroup, checksGroup];
+  if (task.design) groups.push(element("span", "badge design", designStates[task.design]));
+  return groups;
 }
 
 function showDetail(task, trigger) {
@@ -173,11 +195,15 @@ function showDetail(task, trigger) {
   summary.hidden = !task.summary;
   if (task.summary) dialog.setAttribute("aria-describedby", summary.id);
   else dialog.removeAttribute("aria-describedby");
-  get("detail-badges").replaceChildren(...badges(task));
+  get("detail-badges").replaceChildren(...stageBadges(task));
+
+  const formalState = formalVerificationState(task);
+  get("detail-formal-status").replaceChildren(formalBadge(formalState));
   const scopes = get("detail-anneal");
   scopes.replaceChildren(...(task.anneal?.scopes ?? []).map(scope => {
     const coverage = scope.coverage ? ` (${scope.coverage.verified} of ${scope.coverage.total} obligations)` : "";
-    const item = element("li", "", `${annealScopes[scope.scope]} · ${annealStates[scope.status]}${coverage}`);
+    const item = element("li", "detail-scope");
+    item.append(`${annealScopes[scope.scope]} · ${annealStates[scope.status]}${coverage}`);
     if (scope.evidence) {
       const link = element("a", "", "Public evidence");
       link.href = scope.evidence;
@@ -186,6 +212,15 @@ function showDetail(task, trigger) {
     return item;
   }));
   scopes.hidden = !scopes.childElementCount;
+  get("detail-formal-empty").hidden = Boolean(scopes.childElementCount);
+
+  const checksList = get("detail-checks");
+  checksList.replaceChildren(...taskChecks(task).map(item => {
+    const row = element("li", "detail-check-row");
+    row.append(element("span", "detail-check-label", item.label), checkBadge(item, item.text));
+    return row;
+  }));
+
   const links = get("detail-links");
   const publicLinks = task.links.map(({ label, url }) => [label, url]);
   const supplemental = contributions?.get(task.id);
@@ -196,7 +231,7 @@ function showDetail(task, trigger) {
     item.append(link);
     return item;
   }));
-  links.hidden = !links.childElementCount;
+  get("detail-links-section").hidden = !links.childElementCount;
   dialog.showModal();
 }
 get("detail-close").addEventListener("click", () => dialog.close());
@@ -210,7 +245,7 @@ function renderRow(task) {
   row.querySelector(".task-title").textContent = task.title;
   const suffix = supplemental?.items.size ? ` · ${supplemental.items.size} GitHub links` : "";
   row.querySelector(".task-meta").textContent = `${task.id} · ${workstreams[task.workstream]}${suffix}`;
-  row.querySelector(".task-badges").append(...badges(task));
+  row.querySelector(".task-badges").append(...rowBadges(task));
   control.addEventListener("click", () => showDetail(task, control));
   return row;
 }
@@ -236,7 +271,7 @@ function render() {
     pressed(entry, filter.status === key, counts[key]);
     const group = scoped.filter(task => task.status === key);
     for (const [verification, option] of entry.options) {
-      const count = group.filter(task => matchesVerification(task, verification)).length;
+      const count = group.filter(task => matchesFormalVerification(task, verification)).length;
       option.control.hidden = !count;
       pressed(option, filter.status === key && filter.verification === verification, count);
     }
@@ -244,9 +279,17 @@ function render() {
   }
   for (const [key, entry] of flagControls) pressed(entry, filter.status === key, counts[key]);
 
+  const nextChecks = availableCheckFilters(scoped, filter.checks);
+  const nextCheckKeys = ["all", ...Object.keys(nextChecks)];
+  const currentCheckKeys = [...checksFilter.options].map(option => option.value);
+  if (nextCheckKeys.length !== currentCheckKeys.length ||
+      nextCheckKeys.some((key, index) => key !== currentCheckKeys[index])) {
+    choice(checksFilter, nextChecks, "All checks");
+  }
   if (search.value !== filter.q) search.value = filter.q;
   statusFilter.value = filter.status;
   verificationFilter.value = filter.verification;
+  checksFilter.value = filter.checks;
   clear.disabled = Object.keys(defaults).every(key => filter[key] === defaults[key]) &&
     (!contributions || (contributor.value === "all" && issueLabel.value === "all"));
 
@@ -281,11 +324,13 @@ function wireControls() {
     });
   }
   choice(statusFilter, labels, "All statuses");
-  choice(verificationFilter, verificationFilters, "All verification");
-  for (const field of [search, statusFilter, verificationFilter]) field.disabled = false;
+  choice(verificationFilter, formalVerificationStates, "All formal verification");
+  choice(checksFilter, availableCheckFilters(snapshot.tasks, filter.checks), "All checks");
+  for (const field of [search, statusFilter, verificationFilter, checksFilter]) field.disabled = false;
   search.addEventListener("input", () => update({ q: search.value }));
   statusFilter.addEventListener("change", () => update({ status: statusFilter.value }));
   verificationFilter.addEventListener("change", () => update({ verification: verificationFilter.value }));
+  checksFilter.addEventListener("change", () => update({ checks: checksFilter.value }));
   clear.addEventListener("click", () => {
     if (contributions) contributor.value = issueLabel.value = "all";
     update(defaults);
