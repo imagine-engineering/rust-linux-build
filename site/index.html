@@ -59,16 +59,18 @@
           <h2 id="tasks-title">Tasks</h2>
           <p id="snapshot-date">Loading snapshot…</p>
         </div>
-        <p class="legend" aria-label="Verification categories">
-          <span class="legend-item"><span class="badge-tag formal">Formal</span> Formal verification (Anneal proofs)</span>
-          <span class="legend-item"><span class="badge-tag checks">Checks</span> Host, target, build, parity &amp; contract checks</span>
-        </p>
         <p class="result-count" id="result" role="status"></p>
         <div id="intake-filters" class="intake-filters" hidden>
           <label><span class="sr-only">Contributor</span><select class="control" id="contributor"></select></label>
           <label><span class="sr-only">Issue label</span><select class="control" id="issue-label"></select></label>
         </div>
         <p class="result-count" id="intake-message" role="status" hidden></p>
+        <div class="list-columns" id="list-columns" aria-hidden="true" hidden>
+          <span>Task</span>
+          <span>Stage</span>
+          <span>Formal (Anneal)</span>
+          <span>Checks</span>
+        </div>
         <div id="task-list"><p class="empty">Loading reviewed tasks…</p></div>
         <nav class="pagination" id="task-pages" aria-label="Task pages" hidden>
           <button class="control" type="button" id="previous-page">Previous</button>
@@ -87,9 +89,13 @@
   <template id="task-template">
     <li>
       <button type="button" class="task-row" aria-haspopup="dialog">
-        <span class="state-icon" aria-hidden="true"></span>
-        <span class="task-copy"><span class="task-title"></span><span class="task-meta"></span></span>
-        <span class="task-badges"></span>
+        <span class="task-main">
+          <span class="state-icon" aria-hidden="true"></span>
+          <span class="task-copy"><span class="task-title"></span><span class="task-meta"></span></span>
+        </span>
+        <span class="col-stage"></span>
+        <span class="col-formal"></span>
+        <span class="col-checks"></span>
       </button>
     </li>
   </template>

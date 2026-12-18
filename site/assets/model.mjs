@@ -132,7 +132,7 @@ export function taskChecks(task) {
     items.push({ dimension: "target", label: "Target runtime", value: "verified", text: "Target verified", badge: "Target verified" });
   } else {
     const hostText = { "host-checked": "Host checks passed", "not-run": "Not run", failed: "Failed", unknown: "Unclear" };
-    const hostBadge = { "host-checked": "Host checks passed", "not-run": "Host: Not run", failed: "Host: Failed", unknown: "Host: Unclear" };
+    const hostBadge = { "host-checked": "Host passed", "not-run": "Host not run", failed: "Host failed", unknown: "Host unclear" };
     items.push({
       dimension: "host",
       label: "Host checks",
@@ -143,7 +143,7 @@ export function taskChecks(task) {
   }
   if (task.targetVerification && !(task.verification === "target-verified" && task.targetVerification === "verified")) {
     const targetText = { verified: "Target verified", "not-run": "Not run", failed: "Failed" };
-    const targetBadge = { verified: "Target verified", "not-run": "Target: Not run", failed: "Target: Failed" };
+    const targetBadge = { verified: "Target verified", "not-run": "Target not run", failed: "Target failed" };
     items.push({
       dimension: "target",
       label: "Target runtime",
@@ -159,7 +159,7 @@ export function taskChecks(task) {
         label,
         value: task[key],
         text: checkStates[task[key]],
-        badge: `${label}: ${checkStates[task[key]]}`,
+        badge: `${label} ${checkStates[task[key]].toLowerCase()}`,
       });
     }
   }

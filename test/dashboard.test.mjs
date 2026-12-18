@@ -188,7 +188,7 @@ test("omits redundant Not run badges on task rows while keeping unverified activ
   assert.deepEqual(rowChecks(inProgressPlain), []);
 
   assert.equal(rowFormalState(implHostChecked), "not-run");
-  assert.deepEqual(rowChecks(implHostChecked).map(item => item.badge), ["Host checks passed"]);
+  assert.deepEqual(rowChecks(implHostChecked).map(item => item.badge), ["Host passed"]);
 });
 
 test("rejects an Anneal pass without complete approved coverage and private fields inside Anneal", () => {

@@ -160,37 +160,30 @@ function checkBadge(item, label = item.badge) {
   return element("span", `badge check check-${tone}`, label);
 }
 
+function formalCell(state) {
+  if (!state) {
+    const dash = element("span", "cell-muted cell-dash", "—");
+    dash.setAttribute("aria-label", "Formal verification: Not run");
+    return dash;
+  }
+  if (state === "not-run") {
+    const plain = element("span", "cell-muted", "Not run");
+    plain.title = "Formal verification (Anneal): Not run";
+    return plain;
+  }
+  return formalBadge(state);
+}
+
+function checkItem(item) {
+  const tone = item.value === "host-checked" || item.value === "verified" ? "passed" : item.value;
+  return element("span", `check-line check-${tone}`, item.badge);
+}
+
 function stageBadges(task) {
   const entries = [element("span", `badge primary ${task.status}`, statuses[task.status])];
   if (task.blocked) entries.push(element("span", "badge blocked", "Blocked"));
   if (task.design) entries.push(element("span", "badge design", designStates[task.design]));
   return entries;
-}
-
-function rowBadges(task) {
-  const statusGroup = element("span", "badge-group stage-group");
-  statusGroup.append(element("span", `badge primary ${task.status}`, statuses[task.status]));
-  if (task.blocked) statusGroup.append(element("span", "badge blocked", "Blocked"));
-
-  const groups = [statusGroup];
-  const formalState = rowFormalState(task);
-  if (formalState) {
-    const formalGroup = element("span", "badge-group formal-group");
-    formalGroup.setAttribute("aria-label", "Formal verification (Anneal)");
-    formalGroup.append(element("span", "badge-tag formal", "Formal"), formalBadge(formalState));
-    groups.push(formalGroup);
-  }
-
-  const checks = rowChecks(task);
-  if (checks.length) {
-    const checksGroup = element("span", "badge-group checks-group");
-    checksGroup.setAttribute("aria-label", "Host and runtime checks");
-    checksGroup.append(element("span", "badge-tag checks", "Checks"), ...checks.map(item => checkBadge(item)));
-    groups.push(checksGroup);
-  }
-
-  if (task.design) groups.push(element("span", "badge design", designStates[task.design]));
-  return groups;
 }
 
 function showDetail(task, trigger) {
@@ -250,9 +243,31 @@ function renderRow(task) {
   const supplemental = contributions?.get(task.id);
   row.querySelector(".state-icon").replaceWith(icon(task.status));
   row.querySelector(".task-title").textContent = task.title;
-  const suffix = supplemental?.items.size ? ` · ${supplemental.items.size} GitHub links` : "";
-  row.querySelector(".task-meta").textContent = `${task.id} · ${workstreams[task.workstream]}${suffix}`;
-  row.querySelector(".task-badges").append(...rowBadges(task));
+  const metaParts = [task.id, workstreams[task.workstream]];
+  if (task.design) metaParts.push(designStates[task.design]);
+  if (supplemental?.items.size) metaParts.push(`${supplemental.items.size} GitHub links`);
+  row.querySelector(".task-meta").textContent = metaParts.join(" · ");
+
+  const stageCol = row.querySelector(".col-stage");
+  stageCol.append(element("span", `stage-text ${task.status}`, statuses[task.status]));
+  if (task.blocked) stageCol.append(element("span", "badge blocked", "Blocked"));
+
+  const formalState = rowFormalState(task);
+  const formalCol = row.querySelector(".col-formal");
+  formalCol.toggleAttribute("data-empty", !formalState);
+  formalCol.append(formalCell(formalState));
+
+  const checks = rowChecks(task);
+  const checksCol = row.querySelector(".col-checks");
+  checksCol.toggleAttribute("data-empty", !checks.length);
+  if (checks.length) {
+    checksCol.append(...checks.map(checkItem));
+  } else {
+    const dash = element("span", "cell-muted cell-dash", "—");
+    dash.setAttribute("aria-label", "Checks: Host checks not run");
+    checksCol.append(dash);
+  }
+
   control.addEventListener("click", () => showDetail(task, control));
   return row;
 }
@@ -311,6 +326,7 @@ function render() {
   get("result").textContent = pageCount > 1
     ? `Showing ${first + 1}–${first + pageMatches.length} of ${matches.length} matching tasks`
     : `Showing ${matches.length} of ${total} ${total === 1 ? "task" : "tasks"}`;
+  get("list-columns").hidden = !matches.length;
   if (matches.length) {
     const rows = element("ul");
     rows.setAttribute("role", "list");
