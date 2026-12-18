@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   availableCheckFilters, defaults, formalVerificationState, formalVerificationStates,
-  readFilters, rowChecks, rowFormalState, taskChecks, taskView, validateSnapshot, writeFilters,
+  hasVerifiedProof, readFilters, rowChecks, rowFormalState, taskChecks, taskView,
+  validateSnapshot, verifiedScopeLines, writeFilters,
 } from "../site/assets/model.mjs";
 
 function example(id, workstream, title, status, verification, blocked = false) {
@@ -64,7 +65,7 @@ test("maps Formal verification exclusively to task.anneal so stage breakdowns ar
   assert.equal(formalVerificationState(stageTasks[1]), "stale");
   assert.equal(formalVerificationState(stageTasks[2]), "verified");
   assert.deepEqual(Object.values(formalVerificationStates), [
-    "Not run", "Verified", "Partial coverage", "Pending evidence", "Stale evidence", "Failed", "Unsupported", "Deferred",
+    "Not run", "Verified (all scopes)", "Partially verified", "Pending evidence", "Stale evidence", "Failed", "Unsupported", "Deferred",
   ]);
   const sum = Object.keys(formalVerificationStates)
     .reduce((total, state) => total + stageTasks.filter(task => formalVerificationState(task) === state).length, 0);
@@ -72,6 +73,35 @@ test("maps Formal verification exclusively to task.anneal so stage breakdowns ar
   assert.equal(taskView(stageTasks, { ...defaults, verification: "not-run" }).matches.length, 1);
   assert.equal(taskView(stageTasks, { ...defaults, verification: "stale" }).matches.length, 1);
   assert.equal(taskView(stageTasks, { ...defaults, verification: "verified" }).matches.length, 1);
+  assert.equal(taskView(stageTasks, { ...defaults, verification: "any-verified" }).matches.length, 1);
+});
+
+test("matches partially and fully verified proofs under any-verified and extracts inline scope lines", () => {
+  const partialTask = {
+    ...example("kernel-1701", "kernel", "Seed word helper", "implemented", "host-checked"),
+    anneal: {
+      status: "partial",
+      scopes: [
+        { scope: "standalone-helper", status: "verified", coverage: { verified: 1, total: 1 } },
+        { scope: "kernel-product", status: "pending" },
+      ],
+    },
+  };
+  const pendingTask = {
+    ...example("kernel-1746", "kernel", "JBD2 recovery", "in-progress", "host-checked"),
+    anneal: { status: "pending", scopes: [{ scope: "kernel-product", status: "pending" }] },
+  };
+  assert.equal(hasVerifiedProof(partialTask), true);
+  assert.equal(hasVerifiedProof(pendingTask), false);
+  assert.deepEqual(verifiedScopeLines(partialTask), ["Standalone helper: 1/1 verified"]);
+  assert.deepEqual(verifiedScopeLines(pendingTask), []);
+  assert.deepEqual(
+    taskView([partialTask, pendingTask], { ...defaults, verification: "any-verified" }).matches.map(t => t.id),
+    ["kernel-1701"],
+  );
+  const filters = readFilters(new URLSearchParams("verification=any-verified"));
+  assert.equal(filters.verification, "any-verified");
+  assert.equal(writeFilters(new URLSearchParams(), filters).toString(), "verification=any-verified");
 });
 
 test("accepts an empty snapshot and rejects duplicate rows or an invalid timestamp", () => {

@@ -1,7 +1,8 @@
 import {
   annealScopes, annealStates, availableCheckFilters, defaults, designStates,
-  formalVerificationState, formalVerificationStates, matchesFormalVerification,
-  readFilters, rowChecks, rowFormalState, statuses, taskChecks, taskView, validateSnapshot, workstreams, writeFilters,
+  formalVerificationFilters, formalVerificationState, formalVerificationStates,
+  matchesFormalVerification, readFilters, rowChecks, rowFormalState, statuses,
+  taskChecks, taskView, validateSnapshot, verifiedScopeLines, workstreams, writeFilters,
 } from "./model.mjs";
 import { loadContributions } from "./intake.mjs";
 
@@ -29,6 +30,7 @@ let detailTrigger;
 let currentPage = 0;
 const pageSize = 50;
 const workstreamControls = new Map();
+const proofControls = new Map();
 const stageControls = new Map();
 const flagControls = new Map();
 
@@ -113,6 +115,19 @@ function setupRail() {
     workstreamControls.set(key, entry);
     get("workstreams").append(entry.control);
   }
+  for (const [key, name, cls] of [
+    ["any-verified", "Verified proofs", "proof-verified"],
+    ["pending", "Pending proofs", "proof-pending"],
+    ["stale", "Stale proofs", "proof-stale"],
+    ["failed", "Failed proofs", "proof-failed"],
+  ]) {
+    const entry = countButton(name, cls, () => update({
+      status: "all",
+      verification: filter.verification === key ? "all" : key,
+    }));
+    proofControls.set(key, entry);
+    get("proof-shortcuts").append(entry.control);
+  }
   for (const stage of stages) {
     const box = element("div", "stage");
     const head = element("div", "stage-head");
@@ -160,18 +175,22 @@ function checkBadge(item, label = item.badge) {
   return element("span", `badge check check-${tone}`, label);
 }
 
-function formalCell(state) {
+function formalNodes(task, state) {
   if (!state) {
     const dash = element("span", "cell-muted cell-dash", "—");
     dash.setAttribute("aria-label", "Formal verification: Not run");
-    return dash;
+    return [dash];
   }
   if (state === "not-run") {
     const plain = element("span", "cell-muted", "Not run");
     plain.title = "Formal verification (Anneal): Not run";
-    return plain;
+    return [plain];
   }
-  return formalBadge(state);
+  const nodes = [formalBadge(state)];
+  for (const line of verifiedScopeLines(task)) {
+    nodes.push(element("span", "formal-verified-line", line));
+  }
+  return nodes;
 }
 
 function checkItem(item) {
@@ -202,8 +221,12 @@ function showDetail(task, trigger) {
   const scopes = get("detail-anneal");
   scopes.replaceChildren(...(task.anneal?.scopes ?? []).map(scope => {
     const coverage = scope.coverage ? ` (${scope.coverage.verified} of ${scope.coverage.total} obligations)` : "";
-    const item = element("li", "detail-scope");
-    item.append(`${annealScopes[scope.scope]} · ${annealStates[scope.status]}${coverage}`);
+    const item = element("li", scope.status === "verified" ? "detail-scope detail-scope-verified" : "detail-scope");
+    item.append(
+      element("span", "detail-scope-name", annealScopes[scope.scope]),
+      " · ",
+      element("span", `badge formal formal-${scope.status}`, `${annealStates[scope.status]}${coverage}`),
+    );
     if (scope.evidence) {
       const link = element("a", "", "Public evidence");
       link.href = scope.evidence;
@@ -255,7 +278,7 @@ function renderRow(task) {
   const formalState = rowFormalState(task);
   const formalCol = row.querySelector(".col-formal");
   formalCol.toggleAttribute("data-empty", !formalState);
-  formalCol.append(formalCell(formalState));
+  formalCol.append(...formalNodes(task, formalState));
 
   const checks = rowChecks(task);
   const checksCol = row.querySelector(".col-checks");
@@ -288,6 +311,12 @@ function render() {
   const scoped = tasks.filter(task => filter.workstream === "all" || task.workstream === filter.workstream);
   for (const [key, entry] of workstreamControls) {
     pressed(entry, filter.workstream === key, key === "all" ? tasks.length : tasks.filter(task => task.workstream === key).length);
+  }
+  for (const [key, entry] of proofControls) {
+    const count = scoped.filter(task => matchesFormalVerification(task, key)).length;
+    entry.control.hidden = !count && key !== "any-verified" && filter.verification !== key;
+    entry.control.toggleAttribute("data-nonzero", count > 0);
+    pressed(entry, filter.verification === key && filter.status === "all", count);
   }
   for (const [key, entry] of stageControls) {
     pressed(entry, filter.status === key, counts[key]);
@@ -347,7 +376,7 @@ function wireControls() {
     });
   }
   choice(statusFilter, labels, "All statuses");
-  choice(verificationFilter, formalVerificationStates, "All formal verification");
+  choice(verificationFilter, formalVerificationFilters, "All formal verification");
   choice(checksFilter, availableCheckFilters(snapshot.tasks, filter.checks), "All checks");
   for (const field of [search, statusFilter, verificationFilter, checksFilter]) field.disabled = false;
   search.addEventListener("input", () => update({ q: search.value }));

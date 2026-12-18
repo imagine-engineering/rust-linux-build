@@ -26,13 +26,24 @@ export const annealStates = {
 };
 export const formalVerificationStates = {
   "not-run": "Not run",
-  verified: "Verified",
-  partial: "Partial coverage",
+  verified: "Verified (all scopes)",
+  partial: "Partially verified",
   pending: "Pending evidence",
   stale: "Stale evidence",
   failed: "Failed",
   unsupported: "Unsupported",
   deferred: "Deferred",
+};
+export const formalVerificationFilters = {
+  "any-verified": "Any verified proof",
+  verified: "Verified (all scopes)",
+  partial: "Partially verified",
+  pending: "Pending evidence",
+  stale: "Stale evidence",
+  failed: "Failed",
+  unsupported: "Unsupported",
+  deferred: "Deferred",
+  "not-run": "Not run",
 };
 export const annealScopes = {
   "standalone-helper": "Standalone helper", "kernel-product": "Kbuild product", "server-product": "Server product",
@@ -69,7 +80,7 @@ export function readFilters(params) {
   return {
     workstream: withFallback(params.get("workstream"), workstreams),
     status: withFallback(params.get("status"), statusOptions),
-    verification: withFallback(params.get("verification"), formalVerificationStates),
+    verification: withFallback(params.get("verification"), formalVerificationFilters),
     checks: withFallback(params.get("checks"), checkFilters),
     q: (params.get("q") ?? "").slice(0, 160),
   };
@@ -88,6 +99,24 @@ export function formalVerificationState(task) {
   return task.anneal ? task.anneal.status : "not-run";
 }
 
+export function hasVerifiedProof(task) {
+  return Boolean(task.anneal && (
+    task.anneal.status === "verified" ||
+    task.anneal.scopes.some(scope => scope.status === "verified")
+  ));
+}
+
+export function verifiedScopeLines(task) {
+  if (!task.anneal) return [];
+  return task.anneal.scopes
+    .filter(scope => scope.status === "verified")
+    .map(scope => {
+      const name = annealScopes[scope.scope];
+      const ratio = scope.coverage ? ` ${scope.coverage.verified}/${scope.coverage.total}` : "";
+      return `${name}:${ratio} verified`;
+    });
+}
+
 export function rowFormalState(task) {
   const state = formalVerificationState(task);
   return task.status === "todo" && state === "not-run" ? null : state;
@@ -99,7 +128,9 @@ export function rowChecks(task) {
 }
 
 export function matchesFormalVerification(task, verification) {
-  return verification === "all" || formalVerificationState(task) === verification;
+  if (verification === "all") return true;
+  if (verification === "any-verified") return hasVerifiedProof(task);
+  return formalVerificationState(task) === verification;
 }
 
 export function matchesCheck(task, check) {

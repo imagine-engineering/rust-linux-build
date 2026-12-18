@@ -108,11 +108,14 @@ select.control { display: block; appearance: none; padding-right: 1.75rem; }
 .rail section { margin-top: 1.2rem; }
 .rail h2 { margin: 0 0 .45rem .35rem; color: var(--muted); font-size: .81rem; font-weight: 650; }
 .rail-note { margin: -.2rem .35rem .5rem; color: var(--muted); font-size: .72rem; line-height: 1.4; }
-.workstreams { display: grid; gap: .1rem; }
+.workstreams, .proof-shortcuts { display: grid; gap: .1rem; }
 .rail button { min-width: 0; border: 0; border-radius: .35rem; background: transparent; color: inherit; font-size: .875rem; text-align: left; }
 .rail button:hover { background: var(--surface); }
 .rail button[aria-pressed="true"] { background: var(--accent-tint); color: var(--accent); }
-.workstreams button, .flags button, .stage-choice, .breakdown button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .4rem; min-height: 2rem; padding: .28rem .4rem; }
+.workstreams button, .proof-shortcuts button, .flags button, .stage-choice, .breakdown button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .4rem; min-height: 2rem; padding: .28rem .4rem; }
+.proof-verified[data-nonzero] { color: var(--done); font-weight: 600; }
+.proof-verified[data-nonzero] .count { color: var(--done); font-weight: 700; }
+.proof-verified[aria-pressed="true"], .proof-verified[aria-pressed="true"] .count { color: var(--accent); }
 .rail .count { color: var(--muted); font-variant-numeric: tabular-nums; }
 .stages { display: grid; gap: .42rem; }
 .stage { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
@@ -133,10 +136,10 @@ select.control { display: block; appearance: none; padding-right: 1.75rem; }
 .result-count { margin-block: 0 .55rem; }
 .result-count:empty { display: none; }
 .intake-filters { display: flex; gap: .55rem; margin: 0 0 .65rem; }
-.list-columns { display: grid; grid-template-columns: minmax(0, 1fr) 8.2rem 10.2rem 11.5rem; gap: 1rem; align-items: center; padding: .48rem .5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .72rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.list-columns { display: grid; grid-template-columns: minmax(0, 1fr) 8.2rem 13rem 11.2rem; gap: 1rem; align-items: center; padding: .48rem .5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .72rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
 #task-list ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
 #task-list li { border-bottom: 1px solid var(--border); }
-.task-row { display: grid; grid-template-columns: minmax(0, 1fr) 8.2rem 10.2rem 11.5rem; align-items: center; gap: 1rem; width: 100%; min-height: 3.85rem; padding: .58rem .5rem; border: 0; background: transparent; text-align: left; }
+.task-row { display: grid; grid-template-columns: minmax(0, 1fr) 8.2rem 13rem 11.2rem; align-items: center; gap: 1rem; width: 100%; min-height: 3.85rem; padding: .58rem .5rem; border: 0; background: transparent; text-align: left; }
 .task-row:hover, .task-row:focus-visible { background: var(--rail); }
 .task-main { display: flex; align-items: center; gap: .7rem; min-width: 0; }
 .task-copy { min-width: 0; }
@@ -149,9 +152,11 @@ select.control { display: block; appearance: none; padding-right: 1.75rem; }
 .task-title { display: block; font-size: .94rem; font-weight: 660; overflow-wrap: anywhere; }
 .task-meta { display: block; color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
 .col-stage, .col-formal, .col-checks { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; min-width: 0; font-size: .81rem; line-height: 1.35; }
+.col-stage .badge, .col-formal .badge { align-self: flex-start; }
 .stage-text { color: var(--state, var(--text)); font-weight: 620; }
 .cell-muted { color: var(--muted); }
 .cell-dash { opacity: .6; }
+.formal-verified-line { color: var(--done); font-size: .74rem; line-height: 1.3; }
 .check-line { color: var(--muted); }
 .check-line.check-passed { color: var(--check-passed-text); }
 .check-line.check-failed { color: var(--danger); }
@@ -183,7 +188,8 @@ dialog .task-badges { justify-content: flex-start; margin-top: .8rem; }
 .detail-section-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
 .detail-empty { margin: .55rem 0 0; color: var(--muted); font-size: .82rem; }
 .detail-list { margin: .6rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
-.detail-scope { font-size: .84rem; line-height: 1.5; }
+.detail-scope { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: .84rem; line-height: 1.5; }
+.detail-scope-name { color: var(--text); }
 .detail-check-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; font-size: .84rem; }
 .detail-check-label { color: var(--muted); }
 .detail-links { padding-left: 1rem; margin: .55rem 0 0; }
