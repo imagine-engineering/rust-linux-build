@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-18T13:52:05Z",
+  "snapshotUpdatedAt": "2026-12-18T16:43:35Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -2654,13 +2654,13 @@
       "design": null,
       "links": [],
       "anneal": {
-        "status": "stale",
+        "status": "partial",
         "scopes": [
           {
             "scope": "standalone-helper",
-            "status": "stale",
+            "status": "verified",
             "coverage": {
-              "verified": 0,
+              "verified": 1,
               "total": 1
             }
           },
@@ -18488,7 +18488,16 @@
       "verification": "host-checked",
       "blocked": false,
       "design": null,
-      "links": []
+      "links": [],
+      "anneal": {
+        "status": "pending",
+        "scopes": [
+          {
+            "scope": "kernel-product",
+            "status": "pending"
+          }
+        ]
+      }
     },
     {
       "id": "kernel-1787",
