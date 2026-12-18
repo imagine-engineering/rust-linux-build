@@ -1,7 +1,7 @@
 import {
   annealScopes, annealStates, availableCheckFilters, defaults, designStates,
   formalVerificationState, formalVerificationStates, matchesFormalVerification,
-  readFilters, statuses, taskChecks, taskView, validateSnapshot, workstreams, writeFilters,
+  readFilters, rowChecks, rowFormalState, statuses, taskChecks, taskView, validateSnapshot, workstreams, writeFilters,
 } from "./model.mjs";
 import { loadContributions } from "./intake.mjs";
 
@@ -172,16 +172,23 @@ function rowBadges(task) {
   statusGroup.append(element("span", `badge primary ${task.status}`, statuses[task.status]));
   if (task.blocked) statusGroup.append(element("span", "badge blocked", "Blocked"));
 
-  const formalState = formalVerificationState(task);
-  const formalGroup = element("span", "badge-group formal-group");
-  formalGroup.setAttribute("aria-label", "Formal verification (Anneal)");
-  formalGroup.append(element("span", "badge-tag formal", "Formal"), formalBadge(formalState));
+  const groups = [statusGroup];
+  const formalState = rowFormalState(task);
+  if (formalState) {
+    const formalGroup = element("span", "badge-group formal-group");
+    formalGroup.setAttribute("aria-label", "Formal verification (Anneal)");
+    formalGroup.append(element("span", "badge-tag formal", "Formal"), formalBadge(formalState));
+    groups.push(formalGroup);
+  }
 
-  const checksGroup = element("span", "badge-group checks-group");
-  checksGroup.setAttribute("aria-label", "Host and runtime checks");
-  checksGroup.append(element("span", "badge-tag checks", "Checks"), ...taskChecks(task).map(item => checkBadge(item)));
+  const checks = rowChecks(task);
+  if (checks.length) {
+    const checksGroup = element("span", "badge-group checks-group");
+    checksGroup.setAttribute("aria-label", "Host and runtime checks");
+    checksGroup.append(element("span", "badge-tag checks", "Checks"), ...checks.map(item => checkBadge(item)));
+    groups.push(checksGroup);
+  }
 
-  const groups = [statusGroup, formalGroup, checksGroup];
   if (task.design) groups.push(element("span", "badge design", designStates[task.design]));
   return groups;
 }

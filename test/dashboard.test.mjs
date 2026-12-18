@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   availableCheckFilters, defaults, formalVerificationState, formalVerificationStates,
-  readFilters, taskChecks, taskView, validateSnapshot, writeFilters,
+  readFilters, rowChecks, rowFormalState, taskChecks, taskView, validateSnapshot, writeFilters,
 } from "../site/assets/model.mjs";
 
 function example(id, workstream, title, status, verification, blocked = false) {
@@ -165,6 +165,30 @@ test("hides check dimensions with 0 tasks while retaining an actively selected U
 
   const preserved = availableCheckFilters(tasks, "target-verified");
   assert.equal(Object.hasOwn(preserved, "target-verified"), true);
+});
+
+test("omits redundant Not run badges on task rows while keeping unverified active/implemented rows flagged", () => {
+  const todoPlain = example("kernel-010", "kernel", "Pending task", "todo", "not-run");
+  const todoDeferred = {
+    ...example("desktop-010", "desktop", "Deferred desktop task", "todo", "not-run"),
+    anneal: { status: "deferred", scopes: [{ scope: "desktop-product", status: "deferred" }] },
+  };
+  const inProgressPlain = example("kernel-011", "kernel", "Active task", "in-progress", "not-run");
+  const implHostChecked = example("kernel-012", "kernel", "Implemented task", "implemented", "host-checked");
+
+  assert.equal(rowFormalState(todoPlain), null);
+  assert.deepEqual(rowChecks(todoPlain), []);
+  assert.equal(formalVerificationState(todoPlain), "not-run");
+  assert.equal(taskChecks(todoPlain).length, 1);
+
+  assert.equal(rowFormalState(todoDeferred), "deferred");
+  assert.deepEqual(rowChecks(todoDeferred), []);
+
+  assert.equal(rowFormalState(inProgressPlain), "not-run");
+  assert.deepEqual(rowChecks(inProgressPlain), []);
+
+  assert.equal(rowFormalState(implHostChecked), "not-run");
+  assert.deepEqual(rowChecks(implHostChecked).map(item => item.badge), ["Host checks passed"]);
 });
 
 test("rejects an Anneal pass without complete approved coverage and private fields inside Anneal", () => {

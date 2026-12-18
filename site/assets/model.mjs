@@ -88,6 +88,16 @@ export function formalVerificationState(task) {
   return task.anneal ? task.anneal.status : "not-run";
 }
 
+export function rowFormalState(task) {
+  const state = formalVerificationState(task);
+  return task.status === "todo" && state === "not-run" ? null : state;
+}
+
+export function rowChecks(task) {
+  const items = taskChecks(task);
+  return items.length === 1 && items[0].dimension === "host" && items[0].value === "not-run" ? [] : items;
+}
+
 export function matchesFormalVerification(task, verification) {
   return verification === "all" || formalVerificationState(task) === verification;
 }
