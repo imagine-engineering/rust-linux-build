@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-16T17:57:59Z",
+  "snapshotUpdatedAt": "2026-12-18T09:32:32Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -1848,8 +1848,8 @@
       "id": "kernel-115",
       "workstream": "kernel",
       "title": "Numeric conversion · Prepare comparative checks",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -2654,11 +2654,11 @@
       "design": null,
       "links": [],
       "anneal": {
-        "status": "pending",
+        "status": "stale",
         "scopes": [
           {
             "scope": "standalone-helper",
-            "status": "pending",
+            "status": "stale",
             "coverage": {
               "verified": 0,
               "total": 1
