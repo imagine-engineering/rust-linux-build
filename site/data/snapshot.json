@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-20T14:31:20Z",
+  "snapshotUpdatedAt": "2026-12-20T19:19:37Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17675,8 +17675,8 @@
       "id": "kernel-1700",
       "workstream": "kernel",
       "title": "Kernel verification · Implement startup",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18005,8 +18005,8 @@
       "id": "kernel-1737",
       "workstream": "kernel",
       "title": "Automatic module loading · Implement lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
