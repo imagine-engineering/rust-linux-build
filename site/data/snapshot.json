@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-20T19:19:37Z",
+  "snapshotUpdatedAt": "2026-12-20T23:32:05Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -13195,8 +13195,8 @@
       "id": "kernel-1238",
       "workstream": "kernel",
       "title": "Module memory · Implement Arm admission checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -18663,8 +18663,8 @@
       "id": "kernel-1804",
       "workstream": "kernel",
       "title": "Module linking · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
