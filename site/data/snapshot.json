@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-21T15:12:30Z",
+  "snapshotUpdatedAt": "2026-12-21T22:38:18Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3145,8 +3145,8 @@
       "id": "kernel-109",
       "workstream": "kernel",
       "title": "Runtime contracts · Implement observability",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -3195,8 +3195,8 @@
       "id": "kernel-120",
       "workstream": "kernel",
       "title": "System calls · Implement exception handling",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -8235,8 +8235,8 @@
       "id": "kernel-724",
       "workstream": "kernel",
       "title": "Synchronization · Implement interface compatibility",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -18693,8 +18693,8 @@
       "id": "kernel-1807",
       "workstream": "kernel",
       "title": "Module linking · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18743,8 +18743,8 @@
       "id": "kernel-1812",
       "workstream": "kernel",
       "title": "Module linking · Develop queue handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18883,8 +18883,8 @@
       "id": "kernel-1827",
       "workstream": "kernel",
       "title": "Module observability · Develop executable loading",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18893,8 +18893,8 @@
       "id": "kernel-1828",
       "workstream": "kernel",
       "title": "Module observability · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -24704,8 +24704,8 @@
       "id": "kernel-2467",
       "workstream": "kernel",
       "title": "x86 virtualization · Develop lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -24724,8 +24724,8 @@
       "id": "kernel-2469",
       "workstream": "kernel",
       "title": "x86 virtualization · Develop lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
