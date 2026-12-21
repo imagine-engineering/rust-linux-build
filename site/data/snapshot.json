@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-21T05:36:09Z",
+  "snapshotUpdatedAt": "2026-12-21T15:12:30Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18683,8 +18683,8 @@
       "id": "kernel-1806",
       "workstream": "kernel",
       "title": "Module linking · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18873,8 +18873,8 @@
       "id": "kernel-1826",
       "workstream": "kernel",
       "title": "Module observability · Develop module core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -24714,8 +24714,8 @@
       "id": "kernel-2468",
       "workstream": "kernel",
       "title": "x86 virtualization · Implement lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
