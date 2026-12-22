@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-22T03:56:05Z",
+  "snapshotUpdatedAt": "2026-12-22T11:33:53Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3245,8 +3245,8 @@
       "id": "kernel-127",
       "workstream": "kernel",
       "title": "Kernel verification · Implement build integration",
-      "status": "in-progress",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -17785,8 +17785,8 @@
       "id": "kernel-1715",
       "workstream": "kernel",
       "title": "Kernel verification · Prepare record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17805,8 +17805,8 @@
       "id": "kernel-1717",
       "workstream": "kernel",
       "title": "Kernel verification · Implement exception handling",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -17815,8 +17815,8 @@
       "id": "kernel-1718",
       "workstream": "kernel",
       "title": "Kernel verification · Implement observability",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18913,8 +18913,8 @@
       "id": "kernel-1830",
       "workstream": "kernel",
       "title": "Module observability · Develop module ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18923,8 +18923,8 @@
       "id": "kernel-1831",
       "workstream": "kernel",
       "title": "Module observability · Develop module core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -24744,8 +24744,8 @@
       "id": "kernel-2471",
       "workstream": "kernel",
       "title": "x86 virtualization · Develop ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -24754,8 +24754,8 @@
       "id": "kernel-2472",
       "workstream": "kernel",
       "title": "x86 virtualization · Prepare comparative checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
