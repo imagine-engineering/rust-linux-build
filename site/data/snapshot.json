@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-21T22:38:18Z",
+  "snapshotUpdatedAt": "2026-12-22T03:56:05Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3245,8 +3245,8 @@
       "id": "kernel-127",
       "workstream": "kernel",
       "title": "Kernel verification · Implement build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18903,8 +18903,8 @@
       "id": "kernel-1829",
       "workstream": "kernel",
       "title": "Module observability · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -24734,8 +24734,8 @@
       "id": "kernel-2470",
       "workstream": "kernel",
       "title": "x86 virtualization · Develop userspace core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
