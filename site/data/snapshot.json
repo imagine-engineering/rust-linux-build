@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-23T00:28:25Z",
+  "snapshotUpdatedAt": "2026-12-23T07:13:37Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17815,8 +17815,8 @@
       "id": "kernel-1718",
       "workstream": "kernel",
       "title": "Kernel verification · Implement observability",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
