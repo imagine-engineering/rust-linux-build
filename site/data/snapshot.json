@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-23T20:40:09Z",
+  "snapshotUpdatedAt": "2026-12-24T01:27:18Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17715,7 +17715,7 @@
       "id": "kernel-1708",
       "workstream": "kernel",
       "title": "Kernel verification · Review result reporting",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
@@ -18803,8 +18803,8 @@
       "id": "kernel-1818",
       "workstream": "kernel",
       "title": "Module linking · Review core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -22584,8 +22584,8 @@
       "id": "kernel-2251",
       "workstream": "kernel",
       "title": "Kernel security policy · Define access control",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -22654,7 +22654,7 @@
       "id": "kernel-2258",
       "workstream": "kernel",
       "title": "Kernel security policy · Implement rejection cases",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
