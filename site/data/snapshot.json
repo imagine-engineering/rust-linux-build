@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-24T16:28:48Z",
+  "snapshotUpdatedAt": "2026-12-24T21:58:30Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3155,8 +3155,8 @@
       "id": "kernel-110",
       "workstream": "kernel",
       "title": "Runtime contracts · Verify verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17285,8 +17285,8 @@
       "id": "kernel-1652",
       "workstream": "kernel",
       "title": "Kernel modules · Implement test fixtures",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17835,8 +17835,8 @@
       "id": "kernel-1720",
       "workstream": "kernel",
       "title": "Kernel verification · Review dependencies",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
