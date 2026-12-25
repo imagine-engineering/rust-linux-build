@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-25T10:27:41Z",
+  "snapshotUpdatedAt": "2026-12-25T17:43:37Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -2975,8 +2975,8 @@
       "id": "kernel-037",
       "workstream": "kernel",
       "title": "Runtime contracts · Verify recovery",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -2985,8 +2985,8 @@
       "id": "kernel-038",
       "workstream": "kernel",
       "title": "Runtime contracts · Review verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -2995,8 +2995,8 @@
       "id": "kernel-040",
       "workstream": "kernel",
       "title": "Runtime contracts · Verify verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11385,8 +11385,8 @@
       "id": "kernel-1051",
       "workstream": "kernel",
       "title": "Kernel modules · Implement observability",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -26414,8 +26414,8 @@
       "id": "kernel-2638",
       "workstream": "kernel",
       "title": "Runtime contracts · Review boundary checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
