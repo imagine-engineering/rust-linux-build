@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-25T02:33:46Z",
+  "snapshotUpdatedAt": "2026-12-25T10:27:41Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -2955,8 +2955,8 @@
       "id": "kernel-035",
       "workstream": "kernel",
       "title": "Runtime contracts · Review admission checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -2965,8 +2965,8 @@
       "id": "kernel-036",
       "workstream": "kernel",
       "title": "Runtime contracts · Define rejection cases",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11195,8 +11195,8 @@
       "id": "kernel-1032",
       "workstream": "kernel",
       "title": "Kernel modules · Develop recovery",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11375,8 +11375,8 @@
       "id": "kernel-1050",
       "workstream": "kernel",
       "title": "Kernel modules · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11475,8 +11475,8 @@
       "id": "kernel-1060",
       "workstream": "kernel",
       "title": "Kernel modules · Implement test fixtures",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11485,8 +11485,8 @@
       "id": "kernel-1061",
       "workstream": "kernel",
       "title": "Kernel modules · Implement executable loading",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
