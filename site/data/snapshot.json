@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-26T16:22:08Z",
+  "snapshotUpdatedAt": "2026-12-26T20:52:06Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3245,8 +3245,8 @@
       "id": "kernel-127",
       "workstream": "kernel",
       "title": "Kernel verification · Implement build integration",
-      "status": "in-progress",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -11245,8 +11245,8 @@
       "id": "kernel-1037",
       "workstream": "kernel",
       "title": "Kernel modules · Develop cleanup",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11255,8 +11255,8 @@
       "id": "kernel-1038",
       "workstream": "kernel",
       "title": "Kernel modules · Develop cleanup",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11265,8 +11265,8 @@
       "id": "kernel-1039",
       "workstream": "kernel",
       "title": "Kernel modules · Retire memory handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11455,8 +11455,8 @@
       "id": "kernel-1058",
       "workstream": "kernel",
       "title": "Kernel modules · Implement observability",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17765,8 +17765,8 @@
       "id": "kernel-1713",
       "workstream": "kernel",
       "title": "Kernel verification · Develop exception handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17775,8 +17775,8 @@
       "id": "kernel-1714",
       "workstream": "kernel",
       "title": "Kernel verification · Develop startup observability",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17815,8 +17815,8 @@
       "id": "kernel-1718",
       "workstream": "kernel",
       "title": "Kernel verification · Implement observability",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -17855,8 +17855,8 @@
       "id": "kernel-1722",
       "workstream": "kernel",
       "title": "Kernel verification · Implement build integration",
-      "status": "in-progress",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
