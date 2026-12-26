@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-26T09:54:45Z",
+  "snapshotUpdatedAt": "2026-12-26T16:22:08Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -11235,8 +11235,8 @@
       "id": "kernel-1036",
       "workstream": "kernel",
       "title": "Kernel modules · Develop startup",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11435,8 +11435,8 @@
       "id": "kernel-1056",
       "workstream": "kernel",
       "title": "Kernel modules · Implement admission checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11445,8 +11445,8 @@
       "id": "kernel-1057",
       "workstream": "kernel",
       "title": "Kernel modules · Implement rejection cases",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -19674,8 +19674,8 @@
       "id": "kernel-1959",
       "workstream": "kernel",
       "title": "Module image validation · Develop metadata",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -19684,8 +19684,8 @@
       "id": "kernel-1960",
       "workstream": "kernel",
       "title": "Kernel modules · Develop module metadata",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "implemented",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
