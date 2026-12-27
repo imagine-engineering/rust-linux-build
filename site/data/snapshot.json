@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-26T20:52:06Z",
+  "snapshotUpdatedAt": "2026-12-27T00:44:15Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3245,8 +3245,8 @@
       "id": "kernel-127",
       "workstream": "kernel",
       "title": "Kernel verification · Implement build integration",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11275,8 +11275,8 @@
       "id": "kernel-1040",
       "workstream": "kernel",
       "title": "Kernel modules · Verify interface compatibility",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -11285,8 +11285,8 @@
       "id": "kernel-1041",
       "workstream": "kernel",
       "title": "Kernel modules · Prepare runtime record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17695,8 +17695,8 @@
       "id": "kernel-1705",
       "workstream": "kernel",
       "title": "Kernel verification · Define memory handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17815,8 +17815,8 @@
       "id": "kernel-1718",
       "workstream": "kernel",
       "title": "Kernel verification · Implement observability",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "implemented",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17855,8 +17855,8 @@
       "id": "kernel-1722",
       "workstream": "kernel",
       "title": "Kernel verification · Implement build integration",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
