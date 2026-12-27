@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-27T14:32:25Z",
+  "snapshotUpdatedAt": "2026-12-27T19:44:16Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18154,8 +18154,8 @@
       "id": "kernel-1751",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Implement legacy code retirement",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18164,8 +18164,8 @@
       "id": "kernel-1752",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Develop result reporting",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18174,8 +18174,8 @@
       "id": "kernel-1753",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Prepare core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18633,8 +18633,8 @@
       "id": "kernel-1800",
       "workstream": "kernel",
       "title": "Compression · Develop lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -19594,8 +19594,8 @@
       "id": "kernel-1951",
       "workstream": "kernel",
       "title": "Module image validation · Prepare test fixtures",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
