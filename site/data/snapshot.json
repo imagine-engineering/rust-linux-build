@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-28T06:23:56Z",
+  "snapshotUpdatedAt": "2026-12-28T17:45:55Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -18204,8 +18204,8 @@
       "id": "kernel-1756",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Prepare core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18214,8 +18214,8 @@
       "id": "kernel-1757",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Review core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18244,8 +18244,8 @@
       "id": "kernel-1760",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Develop lifecycle handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -19634,8 +19634,8 @@
       "id": "kernel-1955",
       "workstream": "kernel",
       "title": "Module image validation · Prepare module core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -19644,8 +19644,8 @@
       "id": "kernel-1956",
       "workstream": "kernel",
       "title": "Module image validation · Review result reporting",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
