@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-27T23:50:25Z",
+  "snapshotUpdatedAt": "2026-12-28T06:23:56Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -5005,8 +5005,8 @@
       "id": "kernel-325",
       "workstream": "kernel",
       "title": "Memory allocation · Implement test fixtures",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -8055,8 +8055,8 @@
       "id": "kernel-698",
       "workstream": "kernel",
       "title": "Executable memory · Implement core behavior",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -8395,8 +8395,8 @@
       "id": "kernel-742",
       "workstream": "kernel",
       "title": "Interrupt handling · Implement offline processor coordination",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -8685,8 +8685,8 @@
       "id": "kernel-772",
       "workstream": "kernel",
       "title": "Timekeeping · Implement timing behavior",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -11466,7 +11466,7 @@
       "workstream": "kernel",
       "title": "Kernel modules · Implement observability",
       "status": "in-progress",
-      "verification": "host-checked",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -14735,8 +14735,8 @@
       "id": "kernel-1394",
       "workstream": "kernel",
       "title": "Memory accounting · Implement interface compatibility",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -14795,8 +14795,8 @@
       "id": "kernel-1400",
       "workstream": "kernel",
       "title": "Memory accounting · Develop core behavior",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -17305,8 +17305,8 @@
       "id": "kernel-1654",
       "workstream": "kernel",
       "title": "Kernel modules · Verify Arm verification",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -18194,8 +18194,8 @@
       "id": "kernel-1755",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Prepare comparative checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -19624,8 +19624,8 @@
       "id": "kernel-1954",
       "workstream": "kernel",
       "title": "Module image validation · Prepare admission checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -19894,8 +19894,8 @@
       "id": "kernel-1981",
       "workstream": "kernel",
       "title": "Automatic module loading · Implement core behavior",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -20524,8 +20524,8 @@
       "id": "kernel-2044",
       "workstream": "kernel",
       "title": "Device memory · Implement memory layout",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -20814,8 +20814,8 @@
       "id": "kernel-2073",
       "workstream": "kernel",
       "title": "Virtual device support · Implement configuration",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -21084,8 +21084,8 @@
       "id": "kernel-2100",
       "workstream": "kernel",
       "title": "TCP/IP · Implement lifecycle handling",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
@@ -24564,8 +24564,8 @@
       "id": "kernel-2453",
       "workstream": "kernel",
       "title": "Kernel verification · Verify Arm core behavior",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "todo",
+      "verification": "not-run",
       "blocked": false,
       "design": null,
       "links": []
