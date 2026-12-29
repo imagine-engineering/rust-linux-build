@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-28T17:45:55Z",
+  "snapshotUpdatedAt": "2026-12-29T01:52:24Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -10735,8 +10735,8 @@
       "id": "kernel-986",
       "workstream": "kernel",
       "title": "Module image validation · Verify x86 build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -10805,8 +10805,8 @@
       "id": "kernel-993",
       "workstream": "kernel",
       "title": "Module image validation · Verify Arm build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -10815,8 +10815,8 @@
       "id": "kernel-994",
       "workstream": "kernel",
       "title": "Module image validation · Verify Arm verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -16075,8 +16075,8 @@
       "id": "kernel-1530",
       "workstream": "kernel",
       "title": "Numeric conversion · Implement rejection cases",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -16095,8 +16095,8 @@
       "id": "kernel-1532",
       "workstream": "kernel",
       "title": "Numeric conversion · Implement userspace observability",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -16125,8 +16125,8 @@
       "id": "kernel-1535",
       "workstream": "kernel",
       "title": "Numeric conversion · Verify verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18254,8 +18254,8 @@
       "id": "kernel-1761",
       "workstream": "kernel",
       "title": "Ext4 filesystem · Retire core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -18490,11 +18490,11 @@
       "design": null,
       "links": [],
       "anneal": {
-        "status": "pending",
+        "status": "stale",
         "scopes": [
           {
             "scope": "kernel-product",
-            "status": "pending"
+            "status": "stale"
           }
         ]
       }
@@ -26004,8 +26004,8 @@
       "id": "kernel-2597",
       "workstream": "kernel",
       "title": "Cloud compatibility · Verify verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -26124,8 +26124,8 @@
       "id": "kernel-2609",
       "workstream": "kernel",
       "title": "Cloud compatibility · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
