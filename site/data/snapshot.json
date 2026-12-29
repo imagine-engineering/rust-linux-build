@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-29T09:30:52Z",
+  "snapshotUpdatedAt": "2026-12-29T17:58:33Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -19244,8 +19244,8 @@
       "id": "kernel-1875",
       "workstream": "kernel",
       "title": "Process lifecycle · Implement record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -20624,8 +20624,8 @@
       "id": "kernel-2054",
       "workstream": "kernel",
       "title": "Device memory · Implement build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -20894,8 +20894,8 @@
       "id": "kernel-2081",
       "workstream": "kernel",
       "title": "Virtual device support · Implement build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -21364,8 +21364,8 @@
       "id": "kernel-2128",
       "workstream": "kernel",
       "title": "Network filtering · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -26134,8 +26134,8 @@
       "id": "kernel-2610",
       "workstream": "kernel",
       "title": "Cloud compatibility · Review comparative checks",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
