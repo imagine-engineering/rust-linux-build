@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-29T17:58:33Z",
+  "snapshotUpdatedAt": "2026-12-29T23:35:12Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -17325,8 +17325,8 @@
       "id": "kernel-1656",
       "workstream": "kernel",
       "title": "System calls · Implement x86 memory handling",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -19264,8 +19264,8 @@
       "id": "kernel-1877",
       "workstream": "kernel",
       "title": "Process lifecycle · Implement exception handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -20624,7 +20624,7 @@
       "id": "kernel-2054",
       "workstream": "kernel",
       "title": "Device memory · Implement build integration",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
@@ -20904,8 +20904,8 @@
       "id": "kernel-2082",
       "workstream": "kernel",
       "title": "Virtual device support · Implement build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -21144,8 +21144,8 @@
       "id": "kernel-2106",
       "workstream": "kernel",
       "title": "TCP/IP · Implement build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
