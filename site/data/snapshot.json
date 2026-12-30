@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-29T23:35:12Z",
+  "snapshotUpdatedAt": "2026-12-30T06:19:35Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3635,8 +3635,8 @@
       "id": "kernel-174",
       "workstream": "kernel",
       "title": "Container isolation · Implement build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17325,8 +17325,8 @@
       "id": "kernel-1656",
       "workstream": "kernel",
       "title": "System calls · Implement x86 memory handling",
-      "status": "unclear",
-      "verification": "unknown",
+      "status": "implemented",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17615,8 +17615,8 @@
       "id": "kernel-1691",
       "workstream": "kernel",
       "title": "System calls · Implement x86 memory layout",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -19274,8 +19274,8 @@
       "id": "kernel-1878",
       "workstream": "kernel",
       "title": "Process lifecycle · Prepare record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -22954,8 +22954,8 @@
       "id": "kernel-2288",
       "workstream": "kernel",
       "title": "SELinux compatibility · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -23124,8 +23124,8 @@
       "id": "kernel-2305",
       "workstream": "kernel",
       "title": "AppArmor compatibility · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
