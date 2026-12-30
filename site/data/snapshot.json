@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-30T15:05:52Z",
+  "snapshotUpdatedAt": "2026-12-30T21:21:07Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3696,7 +3696,7 @@
       "workstream": "kernel",
       "title": "Asynchronous messaging · Implement build integration",
       "status": "in-progress",
-      "verification": "host-checked",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -7715,8 +7715,8 @@
       "id": "kernel-664",
       "workstream": "kernel",
       "title": "Executable memory · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -17795,8 +17795,8 @@
       "id": "kernel-1716",
       "workstream": "kernel",
       "title": "Kernel verification · Develop exception handling",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -23124,7 +23124,7 @@
       "id": "kernel-2305",
       "workstream": "kernel",
       "title": "AppArmor compatibility · Implement core behavior",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
@@ -24234,8 +24234,8 @@
       "id": "kernel-2416",
       "workstream": "kernel",
       "title": "Virtualization host · Implement build integration",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
