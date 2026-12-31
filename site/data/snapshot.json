@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-31T02:40:06Z",
+  "snapshotUpdatedAt": "2026-12-31T10:50:03Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -3535,8 +3535,8 @@
       "id": "kernel-164",
       "workstream": "kernel",
       "title": "Process lifecycle · Implement call flow",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -4815,8 +4815,8 @@
       "id": "kernel-306",
       "workstream": "kernel",
       "title": "Memory allocation · Implement metadata",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -8515,7 +8515,7 @@
       "id": "kernel-754",
       "workstream": "kernel",
       "title": "Interrupt handling · Implement processor coordination",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
@@ -8895,8 +8895,8 @@
       "id": "kernel-793",
       "workstream": "kernel",
       "title": "Timekeeping · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -15145,8 +15145,8 @@
       "id": "kernel-1435",
       "workstream": "kernel",
       "title": "x86 module loading · Develop core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -19244,8 +19244,8 @@
       "id": "kernel-1875",
       "workstream": "kernel",
       "title": "Process lifecycle · Implement record keeping",
-      "status": "in-progress",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -19264,8 +19264,8 @@
       "id": "kernel-1877",
       "workstream": "kernel",
       "title": "Process lifecycle · Implement exception handling",
-      "status": "in-progress",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -19274,8 +19274,8 @@
       "id": "kernel-1878",
       "workstream": "kernel",
       "title": "Process lifecycle · Prepare record keeping",
-      "status": "in-progress",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -20624,8 +20624,8 @@
       "id": "kernel-2054",
       "workstream": "kernel",
       "title": "Device memory · Implement build integration",
-      "status": "implemented",
-      "verification": "host-checked",
+      "status": "unclear",
+      "verification": "unknown",
       "blocked": false,
       "design": null,
       "links": []
@@ -20904,7 +20904,7 @@
       "id": "kernel-2082",
       "workstream": "kernel",
       "title": "Virtual device support · Implement build integration",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
