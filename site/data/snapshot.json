@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-30T21:21:07Z",
+  "snapshotUpdatedAt": "2026-12-31T02:40:06Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -16105,8 +16105,8 @@
       "id": "kernel-1533",
       "workstream": "kernel",
       "title": "Numeric conversion · Implement test fixtures",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -22954,7 +22954,7 @@
       "id": "kernel-2288",
       "workstream": "kernel",
       "title": "SELinux compatibility · Implement core behavior",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
