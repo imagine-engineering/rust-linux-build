@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2027-01-01T00:31:41Z",
+  "snapshotUpdatedAt": "2027-01-01T08:15:32Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -8565,7 +8565,7 @@
       "id": "kernel-760",
       "workstream": "kernel",
       "title": "Timekeeping · Implement record keeping",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
@@ -8585,8 +8585,8 @@
       "id": "kernel-762",
       "workstream": "kernel",
       "title": "Timekeeping · Implement core behavior",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -20954,7 +20954,7 @@
       "id": "kernel-2087",
       "workstream": "kernel",
       "title": "TCP/IP · Verify verification",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
@@ -21834,8 +21834,8 @@
       "id": "kernel-2175",
       "workstream": "kernel",
       "title": "Device memory · Implement resource release",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
