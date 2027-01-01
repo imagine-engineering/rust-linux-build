@@ -1,6 +1,6 @@
 {
   "schema": "rust-linux-build.snapshot/v1",
-  "snapshotUpdatedAt": "2026-12-31T18:43:11Z",
+  "snapshotUpdatedAt": "2027-01-01T00:31:41Z",
   "tasks": [
     {
       "id": "kernel-001",
@@ -8565,8 +8565,8 @@
       "id": "kernel-760",
       "workstream": "kernel",
       "title": "Timekeeping · Implement record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -8575,8 +8575,8 @@
       "id": "kernel-761",
       "workstream": "kernel",
       "title": "Timekeeping · Implement record keeping",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -15145,7 +15145,7 @@
       "id": "kernel-1435",
       "workstream": "kernel",
       "title": "x86 module loading · Develop core behavior",
-      "status": "in-progress",
+      "status": "implemented",
       "verification": "host-checked",
       "blocked": false,
       "design": null,
@@ -19304,8 +19304,8 @@
       "id": "kernel-1881",
       "workstream": "kernel",
       "title": "Process lifecycle · Develop Arm ownership transitions",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "implemented",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
@@ -20954,8 +20954,8 @@
       "id": "kernel-2087",
       "workstream": "kernel",
       "title": "TCP/IP · Verify verification",
-      "status": "todo",
-      "verification": "not-run",
+      "status": "in-progress",
+      "verification": "host-checked",
       "blocked": false,
       "design": null,
       "links": []
